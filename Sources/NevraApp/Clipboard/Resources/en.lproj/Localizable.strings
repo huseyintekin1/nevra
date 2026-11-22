@@ -497,3 +497,7 @@
 "Focus previous pane" = "Focus previous pane";
 
 "Undo Move to Trash" = "Undo Move to Trash";
+
+"Accessibility Tags Detected" = "Accessibility Tags Detected";
+"This PDF contains accessibility tags that cannot be safely preserved when splitting or modifying pages. Would you like to remove the tags and proceed?" = "This PDF contains accessibility tags that cannot be safely preserved when splitting or modifying pages. Would you like to remove the tags and proceed?";
+"Remove Tags & Continue" = "Remove Tags & Continue";

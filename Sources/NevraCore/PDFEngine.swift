@@ -57,7 +57,7 @@ public enum PDFEngine {
         guard let first=inputs.first else { throw NevraError.invalidInput("Choose PDF files.") }
         if kind == .mergePDF {
             let selections=try inputs.map { input -> [Int] in try token.check();return Array(0..<(try open(input,password:options.password)).pageCount) }
-            let bytes=try pageEditedData(inputs,selections:selections,password:options.password,token:token)
+            let bytes=try pageEditedData(inputs,selections:selections,password:options.password,allowDiscardingAccessibilityTags:options.pdfAllowDiscardingAccessibilityTags,token:token)
             let output=OutputFiles.unique(for:first,extension:"pdf",suffix:" - Merged",directory:options.outputDirectory)
             try bytes.write(to:output,options:.atomic);return [output]
         }
@@ -72,7 +72,7 @@ public enum PDFEngine {
                 for start in stride(from:0,to:order.count,by:chunk) {
                     try token.check()
                     let selection=Array(order[start..<min(start+chunk,order.count)])
-                    let bytes=try pageEditedData([input],selections:[selection],password:options.password,token:token)
+                    let bytes=try pageEditedData([input],selections:[selection],password:options.password,allowDiscardingAccessibilityTags:options.pdfAllowDiscardingAccessibilityTags,token:token)
                     let output=folder.appendingPathComponent(String(format:"Pages %03d-%03d.pdf",start+1,min(start+chunk,order.count)))
                     try bytes.write(to:output,options:.atomic);outputs.append(output)
                     progress(Double(min(start+chunk,order.count))/Double(order.count),"Saved \(min(start+chunk,order.count)) of \(order.count) pages")
@@ -81,7 +81,7 @@ public enum PDFEngine {
                 let order=options.pdfPageOrder.isEmpty ? try pageOrder(options.pageRanges,count:pdf.pageCount):options.pdfPageOrder
                 var rotations:[Int:Int]=[:]
                 for (index,n) in order.enumerated() { try token.check();guard n>=0,n<pdf.pageCount,let page=pdf.page(at:n) else { throw NevraError.invalidInput("A page index is outside the PDF.") };rotations[index]=options.pdfPageRotations[index] ?? ((page.rotation%360)+(options.rotation%360))%360 }
-                let bytes=try pageEditedData([input],selections:[order],rotations:rotations,password:options.password,token:token)
+                let bytes=try pageEditedData([input],selections:[order],rotations:rotations,password:options.password,allowDiscardingAccessibilityTags:options.pdfAllowDiscardingAccessibilityTags,token:token)
                 let output=OutputFiles.unique(for:input,extension:"pdf",suffix:" - Organized",directory:options.outputDirectory)
                 if options.pdfUniformWidth {
                     guard !requiresPreservingWrite(pdf) else { throw NevraError.unsupported("Uniform page width cannot safely preserve this PDF's form fields, attachments, links or other document features. Turn off Uniform width and try again. No copy was exported.") }
@@ -92,7 +92,7 @@ public enum PDFEngine {
                 // Mutating documentAttributes alone leaves the catalog's old XMP
                 // packet in the saved PDF. A fresh document copies page content
                 // without that catalog, then restores navigation and annotations.
-                let cleaned=try withoutSourceMetadata(pdf,clearAnnotationMetadata:options.metadataRemoveAll || options.metadata.isEmpty,token:token)
+                let cleaned=try withoutSourceMetadata(pdf,clearAnnotationMetadata:options.metadataRemoveAll || options.metadata.isEmpty,allowDiscardingAccessibilityTags:options.pdfAllowDiscardingAccessibilityTags,token:token)
                 cleaned.documentAttributes=options.metadataRemoveAll ? [:]:Dictionary(uniqueKeysWithValues:options.metadata.map{(AnyHashable($0.key),$0.value as Any)})
                 let output=OutputFiles.unique(for:input,extension:"pdf",suffix:" - Clean",directory:options.outputDirectory)
                 guard cleaned.write(to:output) else { throw NevraError.failed("Could not save PDF.") };outputs.append(output)
@@ -140,10 +140,10 @@ public enum PDFEngine {
         return outputs
     }
 
-    private static func pageEditedData(_ inputs:[URL],selections:[[Int]],rotations:[Int:Int]=[:],password:String,token:CancellationToken)throws->Data {
+    private static func pageEditedData(_ inputs:[URL],selections:[[Int]],rotations:[Int:Int]=[:],password:String,allowDiscardingAccessibilityTags:Bool = false,token:CancellationToken)throws->Data {
         let documents=try inputs.map { try open($0,password:password) }
         guard documents.contains(where:{$0.isEncrypted}) else {
-            return try PDFPreservingCodec.transform(inputs,selections:selections,rotations:rotations,token:token)
+            return try PDFPreservingCodec.transform(inputs,selections:selections,rotations:rotations,allowDiscardingAccessibilityTags:allowDiscardingAccessibilityTags,token:token)
         }
         // PDFKit can unlock a PDF for ordinary page copying. Its complete write
         // still emits encrypted bytes, which the object-graph parser cannot read.
@@ -182,7 +182,7 @@ public enum PDFEngine {
         }
     }
 
-    private static func withoutSourceMetadata(_ source:PDFDocument,clearAnnotationMetadata:Bool,token:CancellationToken) throws -> PDFDocument {
+    private static func withoutSourceMetadata(_ source:PDFDocument,clearAnnotationMetadata:Bool,allowDiscardingAccessibilityTags:Bool = false,token:CancellationToken) throws -> PDFDocument {
         // Copying pages does not carry the catalog's AcroForm field registry.
         // Retaining orphan widget appearances would silently break editability.
         let catalog=source.documentRef?.catalog
@@ -198,7 +198,7 @@ public enum PDFEngine {
         if hasKey(catalog,"AcroForm") || pages.contains(where:{$0.annotations.contains(where:{$0.type=="Widget"})}) { feature="form fields" }
         else if hasKey(names,"EmbeddedFiles") || hasKey(catalog,"AF") || hasKey(catalog,"Collection") || pages.contains(where:{hasKey($0.pageRef?.dictionary,"AF")}) { feature="embedded files" }
         else if hasKey(catalog,"OCProperties") { feature="optional content layers" }
-        else if hasKey(catalog,"StructTreeRoot") { feature="accessibility tags" }
+        else if hasKey(catalog,"StructTreeRoot") { feature = allowDiscardingAccessibilityTags ? nil : "accessibility tags" }
         else { feature=nil }
         if let feature { throw NevraError.unsupported("This PDF contains \(feature). Metadata cleanup cannot safely preserve those features. No copy was exported.") }
         let result=PDFDocument()

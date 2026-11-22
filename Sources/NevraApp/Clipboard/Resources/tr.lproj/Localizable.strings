@@ -497,3 +497,7 @@
 "Focus previous pane" = "Önceki bölmeye odaklan";
 
 "Undo Move to Trash" = "Çöp’e taşımayı geri al";
+
+"Accessibility Tags Detected" = "Erişilebilirlik Etiketleri Bulundu";
+"This PDF contains accessibility tags that cannot be safely preserved when splitting or modifying pages. Would you like to remove the tags and proceed?" = "Bu PDF ekran okuyucular için erişilebilirlik etiketleri içermektedir. Sayfaları böldüğünüzde bu etiketler güvenle korunamaz. Etiketler kaldırılarak devam edilsin mi?";
+"Remove Tags & Continue" = "Etiketleri Kaldır ve Devam Et";

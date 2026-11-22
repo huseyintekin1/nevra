@@ -100,7 +100,31 @@ struct JobRecord:Codable,Identifiable {
                 if let data=try? JSONEncoder().encode(history) { historyDefaults.set(data,forKey:"history") }
                 onSuccess?(.filesReady(result))
                 if options.revealInFinder { NSWorkspace.shared.activateFileViewerSelecting(result) }
-            } catch { stopProgressUpdates();if !cancel.isCancelled { self.error=error.localizedDescription } }
+            } catch {
+                stopProgressUpdates()
+                if !cancel.isCancelled {
+                    let msg = error.localizedDescription
+                    if msg.contains("accessibility tags") && !options.pdfAllowDiscardingAccessibilityTags {
+                        Task { @MainActor in
+                            let alert = NSAlert()
+                            alert.messageText = L("Accessibility Tags Detected")
+                            alert.informativeText = L("This PDF contains accessibility tags that cannot be safely preserved when splitting or modifying pages. Would you like to remove the tags and proceed?")
+                            alert.addButton(withTitle: L("Remove Tags & Continue"))
+                            alert.addButton(withTitle: L("Cancel"))
+                            alert.alertStyle = .warning
+                            if alert.runModal() == .alertFirstButtonReturn {
+                                var retry = options
+                                retry.pdfAllowDiscardingAccessibilityTags = true
+                                self.execute(operation, options: retry, inputs: selected)
+                            } else {
+                                self.error = nil
+                            }
+                        }
+                        return
+                    }
+                    self.error = msg
+                }
+            }
         }
     }
     func beginJob(_ label:String) {

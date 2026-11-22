@@ -142,6 +142,7 @@ public struct OperationOptions: Codable, Sendable {
     public var pdfPageOrder: [Int] = []
     public var pdfPageRotations: [Int: Int] = [:]
     public var pdfUniformWidth: Bool = false
+    public var pdfAllowDiscardingAccessibilityTags: Bool = false
     public var epubLayout: String = "reflowable"
     public var pdfOfficeLayout: String = "editable"
     public var dpi: Int = 300

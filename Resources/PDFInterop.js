@@ -19,11 +19,25 @@ function fieldTree(doc) {
  const fields=form.lookupMaybe(name("Fields"),PDFArray);if(fields)for(const ref of fields.asArray())visit(ref,0);
  return {all,refs};
 }
-function preflight(doc,selection,willNamespace) {
+function preflight(doc,selection,willNamespace,allowDiscardingAccessibilityTags) {
  check();
- for(const feature of ["StructTreeRoot","OCProperties","Collection","Perms"])if(doc.catalog.has(name(feature)))unsupported({StructTreeRoot:"accessibility tags",OCProperties:"optional content layers",Collection:"a portfolio collection",Perms:"document signatures"}[feature]);
+ for(const feature of ["StructTreeRoot","OCProperties","Collection","Perms"]) {
+  if(doc.catalog.has(name(feature))) {
+   if(feature==="StructTreeRoot"&&allowDiscardingAccessibilityTags) {
+    doc.catalog.delete(name("StructTreeRoot"));
+   } else {
+    unsupported({StructTreeRoot:"accessibility tags",OCProperties:"optional content layers",Collection:"a portfolio collection",Perms:"document signatures"}[feature]);
+   }
+  }
+ }
  if(doc.isEncrypted)unsupported("encryption");
- if(doc.catalog.lookupMaybe(name("MarkInfo"),PDFDict)?.lookupMaybe(name("Marked"),PDFBool)?.asBoolean())unsupported("accessibility tags");
+ if(doc.catalog.lookupMaybe(name("MarkInfo"),PDFDict)?.lookupMaybe(name("Marked"),PDFBool)?.asBoolean()) {
+  if(allowDiscardingAccessibilityTags) {
+   doc.catalog.delete(name("MarkInfo"));
+  } else {
+   unsupported("accessibility tags");
+  }
+ }
  if(doc.catalog.has(name("PageLabels"))&&(selection.length!==doc.getPageCount()||selection.some((value,index)=>value!==index)))unsupported("custom page labels while changing page order");
  const form=doc.catalog.lookupMaybe(name("AcroForm"),PDFDict);
  if(form) {
@@ -197,16 +211,16 @@ function setPageOrder(doc,pages) {
  while(doc.getPageCount()){check();doc.removePage(0);}
  for(const page of pages){check();doc.addPage(page);}
 }
-async function selectDocument(bytes,selection) {
+async function selectDocument(bytes,selection,allowDiscardingAccessibilityTags) {
  const doc=await load(bytes),sourcePages=doc.getPages(),seen=new Set(),chosen=[];
  const duplicates=[];
  for(const index of selection){if(!seen.has(index)){seen.add(index);chosen.push(sourcePages[index]);}else duplicates.push(index);}
- preflight(doc,selection,false);
+ preflight(doc,selection,false,allowDiscardingAccessibilityTags);
  setPageOrder(doc,chosen);pruneForms(doc);if(chosen.length<sourcePages.length)prunePageLinks(doc);
  // Duplicate a field subtree from a separate context, so values/widgets do not alias.
  const copies=[];
  for(const index of duplicates) {
-  check();const one=await load(bytes);preflight(one,[index],true);
+  check();const one=await load(bytes);preflight(one,[index],true,allowDiscardingAccessibilityTags);
   const page=one.getPage(index),annots=page.node.lookupMaybe(name('Annots'),PDFArray);
   if(annots)for(const ref of annots.asArray()){const dict=one.context.lookup(ref,PDFDict),action=dict.lookupMaybe(name('A'),PDFDict);let target=dict.get(name('Dest'));if(action?.get(name('S'))===name('GoTo'))target=action.get(name('D'));const resolved=target?one.context.lookup(target):null;if(resolved instanceof PDFArray){const first=resolved.get(0);if(first instanceof PDFRef&&first.toString()!==page.ref.toString())unsupported('links to other pages while duplicating a page');}}
   setPageOrder(one,[one.getPage(index)]);pruneForms(one);prunePageLinks(one);gc(one);
@@ -219,14 +233,15 @@ async function selectDocument(bytes,selection) {
 async function transform(request) {
  if(!request||!Array.isArray(request.sources)||!request.sources.length||!Array.isArray(request.selections)||request.sources.length!==request.selections.length)throw new Error("Choose PDF sources and a page selection for each source.");
  if(request.sources.length>1000)throw new Error("Choose no more than 1,000 PDF files at once.");
+ const allowDiscardingTags = !!request.allowDiscardingAccessibilityTags;
  const documents=[];let total=0;
  for(let i=0;i<request.sources.length;i++) {
   const first=await load(request.sources[i]),selection=request.selections[i];
   if(!Array.isArray(selection)||!selection.length||selection.length>10000||!selection.every(x=>Number.isSafeInteger(x)&&x>=0&&x<first.getPageCount()))throw new Error("A selected PDF page is outside the document.");
   total+=selection.length;if(total>10000)throw new Error("Choose no more than 10,000 output pages at once.");
   if(request.sources.length>1&&first.catalog.has(name('PageLabels')))unsupported('custom page labels while merging documents');
-  preflight(first,selection,i>0);
-  documents.push(await selectDocument(request.sources[i],selection));
+  preflight(first,selection,i>0,allowDiscardingTags);
+  documents.push(await selectDocument(request.sources[i],selection,allowDiscardingTags));
  }
  const result=documents[0];
  for(let i=1;i<documents.length;i++){check();importRich(result,documents[i],freshPrefix(result,"Nevra document "+(i+1)));}

@@ -8,6 +8,7 @@ enum PDFPreservingCodec {
     /// One selection for each source. Repeated indices create independently editable
     /// field copies. Rotations are absolute degrees indexed by the final output page.
     static func transform(_ inputs: [URL], selections: [[Int]], rotations: [Int: Int] = [:],
+                          allowDiscardingAccessibilityTags: Bool = false,
                           token: CancellationToken = .init()) throws -> Data {
         try token.check()
         guard !inputs.isEmpty, inputs.count == selections.count else {
@@ -33,7 +34,8 @@ enum PDFPreservingCodec {
         }
         let request: [String: Any] = [
             "sources": sources, "selections": selections,
-            "rotations": Dictionary(uniqueKeysWithValues: rotations.map { (String($0.key), $0.value) })
+            "rotations": Dictionary(uniqueKeysWithValues: rotations.map { (String($0.key), $0.value) }),
+            "allowDiscardingAccessibilityTags": allowDiscardingAccessibilityTags
         ]
         let json = try JSONSerialization.data(withJSONObject: request)
         let engine = try Runtime(token: token)

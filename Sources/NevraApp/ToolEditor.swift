@@ -80,6 +80,9 @@ struct ToolEditor:View {
     @State private var equalClips=2
     @State private var qrResults:[String]=[]
     @State private var pdfEditor=PDFPageEditorState()
+    @State private var pdfContentDocument:PDFDocument?
+    @State private var pdfEditPlan=PDFContentEditPlan()
+    @State private var pdfEditPage=0
     @Environment(\.dismiss) private var dismiss
 
     var input:URL? { inputs.first }
@@ -105,6 +108,18 @@ struct ToolEditor:View {
                 }
             }.padding(.horizontal,20).padding(.vertical,17).frame(height:82).uiAuditProbe("editor.header")
             Divider()
+            if tool == .editPDF {
+                PDFContentEditorWorkspace(
+                    document: pdfContentDocument,
+                    plan: $pdfEditPlan,
+                    currentPage: $pdfEditPage,
+                    flattenEditedPages: $options.pdfFlattenEditedPages,
+                    isLoading: isLoading,
+                    onError: { previewError = $0 }
+                )
+                .disabled(isLoading || !readyToApply)
+                .uiAuditProbe("editor.body")
+            } else {
             HStack(spacing:0) {
                 if sideBySide {
                     ScrollView {
@@ -126,6 +141,7 @@ struct ToolEditor:View {
                     }.padding(24).frame(maxWidth:sideBySide ? .infinity:720,alignment:.leading)
                 }.frame(width:sideBySide ? 380:nil).frame(maxWidth:sideBySide ? nil:.infinity,maxHeight:.infinity).uiAuditProbe("editor.options")
             }.uiAuditProbe("editor.body")
+            }
             if state.activeTool==tool,state.activeInputs==inputs,(state.working || state.error != nil || (tool == .compress && !state.outputs.isEmpty)) {
                 VStack(alignment:.leading,spacing:6) {
                     JobProgressView(state:state)
@@ -171,6 +187,7 @@ struct ToolEditor:View {
         case .removeMetadata:return "Choose what your file shares."
         case .createCollage:return "Better together."
         case .trimAudio,.trimVideo:return "Straight to the good stuff."
+        case .editPDF:return "Edit text, images, and layout inside your PDF."
         default:return "Fine-tune it. Save a fresh copy."
         }
     }
@@ -190,6 +207,7 @@ struct ToolEditor:View {
         case .audioChannels:return "Save audio copy"
         case .splitVideo:return options.joinSplitClips ? "Export one video":"Export clips"
         case .organizePDF:return "Save organized PDF"
+        case .editPDF:return "Save edited PDF"
         case .compress:return "Compress & save"
         default:return FeatureCatalog.toolNames[tool] ?? tool.title
         }
@@ -206,6 +224,7 @@ struct ToolEditor:View {
         case .annotateImage:return !options.imageAnnotations.isEmpty
         case .redactImage,.redactVideo:return !options.redactions.isEmpty
         case .redactAudio:return !options.audioRedactions.isEmpty
+        case .editPDF:return pdfEditPlan.hasChanges
         default:return true
         }
     }
@@ -606,6 +625,7 @@ struct ToolEditor:View {
                 try checkGeneration(generation,token:token);metadata=loaded;originalMetadata=loaded
             }
             if tool == .organizePDF { pdfEditor.reset(document:try PDFEngine.open(input)) }
+            if tool == .editPDF { pdfContentDocument=try PDFEngine.open(input);pdfEditPlan=PDFContentEditPlan();pdfEditPage=0 }
             if tool == .frameImage { options.imageFrame = .init() }
             if tool == .createCollage { options.collage = .init() }
             if tool == .audioToVideo { width=1920;height=1080;options.backgroundColor="#000000" }
@@ -618,7 +638,7 @@ struct ToolEditor:View {
     func reset() {
         disposeMedia();previewToken=CancellationToken();visualizationToken=CancellationToken()
         isLoading=true;readyToApply=false;inputs=originalInputs;options=OperationOptions()
-        pdfEditor.reset();selectedSplitClip=nil;aspect="Free";cropInteracting=false;equalClips=2
+        pdfEditor.reset();pdfContentDocument=nil;pdfEditPlan=PDFContentEditPlan();pdfEditPage=0;selectedSplitClip=nil;aspect="Free";cropInteracting=false;equalClips=2
         width=0;height=0;image=nil;baseImage=nil;imageSize=CGSize(width:100,height:100);previewSize=nil;previewZoom=1;showOriginal=false
         duration=0;frameRate=30;playhead=0;playerReachedEnd=false;playingRange=false;processedPlayback=false;processedDuration=nil
         waveform=[];leftWaveform=[];rightWaveform=[];processedWaveform=nil;playbackURL=nil;visualizationReady=false;previewBusy=false;previewError=nil
@@ -639,6 +659,7 @@ struct ToolEditor:View {
     func apply(joinedSplit:Bool=false) {
         guard canApply else { return }
         if tool == .organizePDF { saveOrganizedPDF();return }
+        if tool == .editPDF { saveEditedPDF();return }
         var applied=options
         if tool == .splitVideo { applied.joinSplitClips=joinedSplit }
         if width>0 { applied.width=width };if height>0 { applied.height=height }
@@ -671,6 +692,11 @@ struct ToolEditor:View {
         guard canApply,!pdfEditor.pages.isEmpty else { return }
         var settings=options;settings.pdfPageOrder=pdfEditor.sourceIndexes;settings.pdfPageRotations=pdfEditor.rotations
         state.execute(.tool(.organizePDF),options:settings,inputs:inputs)
+    }
+    func saveEditedPDF() {
+        guard canApply else { return }
+        var settings=options;settings.pdfContentEdits=pdfEditPlan
+        state.execute(.tool(.editPDF),options:settings,inputs:inputs)
     }
     func detectRedactions(faces:Bool) {
         guard let input,readyToApply,!isLoading else { return }

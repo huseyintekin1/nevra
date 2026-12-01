@@ -88,6 +88,9 @@ public enum PDFEngine {
                     guard let organized=PDFDocument(data:bytes),try uniformWidth(organized,token:token).write(to:output) else { throw NevraError.failed("Could not organize PDF.") }
                 } else { try bytes.write(to:output,options:.atomic) }
                 outputs.append(output)
+            case .editPDF:
+                let plan=options.pdfContentEdits ?? PDFContentEditPlan()
+                outputs += try PDFContentEditor.export(input,plan:plan,options:options,token:token,progress:progress)
             case .removeMetadata:
                 // Mutating documentAttributes alone leaves the catalog's old XMP
                 // packet in the saved PDF. A fresh document copies page content

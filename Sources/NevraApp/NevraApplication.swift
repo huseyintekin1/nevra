@@ -340,7 +340,9 @@ enum NevraApplication {
         }
         let view=ToolEditor(state:state,tool:kind)
         let preview=[ToolKind.editImage,.annotateImage,.cropImage,.frameImage,.redactImage,.createCollage,.cropVideo,.trimVideo,.changeVideoSpeed,.splitVideo,.videoSnapshots,.redactVideo,.trimAudio,.normalizeAudio,.audioChannels,.redactAudio,.audioToVideo].contains(kind)
-        let window=makeToolWindow(title:FeatureCatalog.toolNames[kind] ?? kind.title,size:NSSize(width:preview ? 1000:kind == .organizePDF ? 780:600,height:kind == .compress ? 630:760),view:view)
+        let width:CGFloat=kind == .editPDF ? 1140 : preview ? 1000 : kind == .organizePDF ? 780 : 600
+        let height:CGFloat=kind == .editPDF ? 800 : kind == .compress ? 630 : 760
+        let window=makeToolWindow(title:FeatureCatalog.toolNames[kind] ?? kind.title,size:NSSize(width:width,height:height),view:view)
         state.retainToolWindow(window);window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
     }
     func application(_ application:NSApplication,open urls:[URL]) {

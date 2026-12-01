@@ -35,7 +35,7 @@ public enum FileCategory: String, Codable, CaseIterable, Sendable {
 
 public enum ToolKind: String, Codable, CaseIterable, Sendable {
     case compress, removeMetadata, editImage, annotateImage, frameImage, cropImage
-    case normalizeAudio, muteVideo, trimVideo, splitPDF, organizePDF, extractArchive
+    case normalizeAudio, muteVideo, trimVideo, splitPDF, organizePDF, editPDF, extractArchive
     case createPDF, mergePDF, cropVideo, changeVideoSpeed, joinVideos, videoSnapshots
     case splitVideo, audioToVideo, trimAudio, audioChannels, createCollage
     case redactImage, redactVideo, redactAudio, readQRCode
@@ -52,6 +52,7 @@ public enum ToolKind: String, Codable, CaseIterable, Sendable {
         case .trimVideo: return "Trim Video"
         case .splitPDF: return "Split PDF"
         case .organizePDF: return "Organize PDF"
+        case .editPDF: return "Edit PDF"
         case .extractArchive: return "Extract Archive"
         case .createPDF: return "Create PDF"
         case .mergePDF: return "Merge PDFs"
@@ -143,6 +144,8 @@ public struct OperationOptions: Codable, Sendable {
     public var pdfPageRotations: [Int: Int] = [:]
     public var pdfUniformWidth: Bool = false
     public var pdfAllowDiscardingAccessibilityTags: Bool = false
+    public var pdfContentEdits: PDFContentEditPlan? = nil
+    public var pdfFlattenEditedPages: Bool = false
     public var epubLayout: String = "reflowable"
     public var pdfOfficeLayout: String = "editable"
     public var dpi: Int = 300

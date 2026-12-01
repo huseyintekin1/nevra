@@ -50,8 +50,10 @@ struct WheelItem {
                 } else {
                     let splitTitle=FeatureCatalog.toolNames[.splitPDF] ?? ToolKind.splitPDF.title
                     let organizeTitle=FeatureCatalog.toolNames[.organizePDF] ?? ToolKind.organizePDF.title
+                    let editTitle=FeatureCatalog.toolNames[.editPDF] ?? ToolKind.editPDF.title
                     formats.insert(WheelItem(title:splitTitle,symbol:FeatureCatalog.toolSymbols[.splitPDF],operation:.tool(.splitPDF)),at:0)
                     formats.insert(WheelItem(title:organizeTitle,symbol:FeatureCatalog.toolSymbols[.organizePDF],operation:.tool(.organizePDF)),at:1)
+                    formats.insert(WheelItem(title:editTitle,symbol:FeatureCatalog.toolSymbols[.editPDF],operation:.tool(.editPDF)),at:2)
                 }
             }
             items=formats

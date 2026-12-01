@@ -498,7 +498,8 @@
       "compress",
       "removeMetadata",
       "splitPDF",
-      "organizePDF"
+      "organizePDF",
+      "editPDF"
     ],
     "ppt": [],
     "pptx": [],
@@ -668,6 +669,7 @@
     "trimVideo": "Trim Video",
     "splitPDF": "Split PDF",
     "organizePDF": "Organize PDF",
+    "editPDF": "Edit PDF",
     "extractArchive": "Extract Archive",
     "createPDF": "Create PDF",
     "mergePDF": "Merge PDFs",

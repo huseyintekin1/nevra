@@ -33,8 +33,8 @@ public enum ExternalToolSetup {
         try fm.createDirectory(at:stage,withIntermediateDirectories:false)
         defer { try? fm.removeItem(at:stage) }
         let packages:[(String,String,String,String?)] = [
-            ("ffmpeg","https://www.osxexperts.net/ffmpeg91arm.zip","91f87f4498f13dee8bbaa29fa84ca269ba537bc936c823111cfba21e36bba076","binary"),
-            ("ffprobe","https://www.osxexperts.net/ffprobe91arm.zip","a480642e7666c66b31dbe34cdcf8fa008d39cd68eba269fed7c928796d96a3fa","binary"),
+            ("ffmpeg","https://www.osxexperts.net/ffmpeg91arm.zip","2d645bb619ba294ae7a4f7a01aa251d549610bfdcd82c7ec03fc963afcb59d5a","binary"),
+            ("ffprobe","https://www.osxexperts.net/ffprobe91arm.zip","1632752b569e76a6670f0cc6152d93b8c7d4c0f0fe5fd8d6d8fa448717b0f48e","binary"),
             ("yt-dlp","https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp_macos","0f192b7ec147ab6288885d6351d9ab67367640029b4377576ef46dd79cf7b202",nil),
             ("deno","https://github.com/denoland/deno/releases/download/v2.9.7/deno-aarch64-apple-darwin.zip","5cd46d6268f6f78f5d88bdc7159d20bd44cdaa4b3303474839f87ec6fe7ae25c","archive")
         ]

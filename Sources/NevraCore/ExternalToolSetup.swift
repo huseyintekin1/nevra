@@ -98,7 +98,9 @@ private final class CheckedToolDownload:NSObject,URLSessionDownloadDelegate,@unc
     static func fetch(_ url:URL,to target:URL,maximum:Int64,progress:@escaping @Sendable (Double?)->Void) async throws {
         let delegate=CheckedToolDownload(target:target,maximum:maximum,progress:progress)
         let session=URLSession(configuration:.ephemeral,delegate:delegate,delegateQueue:nil)
-        let task=session.downloadTask(with:url)
+        var request=URLRequest(url:url)
+        request.setValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",forHTTPHeaderField:"User-Agent")
+        let task=session.downloadTask(with:request)
         defer{session.finishTasksAndInvalidate()}
         try await withTaskCancellationHandler(operation:{
             try await withCheckedThrowingContinuation { (continuation:CheckedContinuation<Void,Error>) in

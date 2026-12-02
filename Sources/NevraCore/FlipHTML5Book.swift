@@ -138,7 +138,7 @@ public enum FlipHTML5Book {
           for (var i = 0; i < pages.length; i++) {
             var p = pages[i];
             if (!p) continue;
-            var src = (Array.isArray(p.n) && p.n[0]) || p.l || p.p || p.src || '';
+            var src = (typeof p.n === 'string' && p.n) || (Array.isArray(p.n) && p.n[0]) || p.l || p.p || p.src || '';
             if (src) {
               src = String(src);
               if (src.startsWith('./')) src = src.slice(2);

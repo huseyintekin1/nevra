@@ -84,7 +84,7 @@ public enum FlipHTML5Book {
         var options = OperationOptions()
         options.outputDirectory = directory
         let outURLs = try PDFEngine.create(inputs: downloaded, options: options, token: token) { fraction, label in
-            let scaled = 0.9 + (fraction ?? 0) * 0.1
+            let scaled = 0.9 + fraction * 0.1
             progress(scaled, label)
         }
         guard let first = outURLs.first else {
@@ -101,10 +101,14 @@ public enum FlipHTML5Book {
     }
 
     private static func normalizedBookBaseURL(_ url: URL) -> URL {
-        if url.absoluteString.hasSuffix("/") || !url.lastPathComponent.contains(".") {
-            return url.absoluteString.hasSuffix("/") ? url : url.appendingPathComponent("")
+        var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        components?.fragment = nil
+        components?.query = nil
+        let cleanURL = components?.url ?? url
+        if cleanURL.absoluteString.hasSuffix("/") || !cleanURL.lastPathComponent.contains(".") {
+            return cleanURL.absoluteString.hasSuffix("/") ? cleanURL : cleanURL.appendingPathComponent("")
         }
-        return url.deletingLastPathComponent()
+        return cleanURL.deletingLastPathComponent()
     }
 
     private static func sanitizeTitle(_ raw: String) -> String {
@@ -126,12 +130,17 @@ public enum FlipHTML5Book {
           var cfg = (window.htmlConfig && window.htmlConfig.bookConfig) || window.bookConfig || {};
           var pages = cfg.fliphtml5_pages || window.fliphtml5_pages;
           if (!Array.isArray(pages) || pages.length === 0) return null;
+          var base = window.location.href.split('#')[0].split('?')[0];
+          if (!base.endsWith('/')) base += '/';
           var list = [];
           for (var i = 0; i < pages.length; i++) {
             var p = pages[i];
             if (!p) continue;
             var src = (Array.isArray(p.n) && p.n[0]) || p.l || p.p || p.src || '';
-            if (src) list.push(String(src));
+            if (src) {
+              try { list.push(new URL(String(src), base).href); }
+              catch (e) { list.push(String(src)); }
+            }
           }
           if (list.length === 0) return null;
           var title = (cfg.meta && cfg.meta.title) || cfg.bookTitle || document.title || '';

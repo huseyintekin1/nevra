@@ -112,8 +112,7 @@ enum NevraApplication {
     private var toolSetupOffered=false
     var downloadWindow:NSWindow?
     lazy var downloadModel=WebDownloadModel(state:state)
-    private var downloadHotKey:EventHotKeyRef?
-    private var downloadHotKeyHandler:EventHandlerRef?
+    private var downloadHotKey: HotKey?
     private let successToast=SuccessToastController()
     var welcome:NSWindow?
     var monitor:DragMonitor!
@@ -264,24 +263,17 @@ enum NevraApplication {
         downloadWindow?.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
     }
     private func registerDownloadShortcut() {
-        var event=EventTypeSpec(eventClass:OSType(kEventClassKeyboard),eventKind:UInt32(kEventHotKeyPressed))
-        let context=Unmanaged.passUnretained(self).toOpaque()
-        let installed=InstallEventHandler(GetApplicationEventTarget(),{ _,_,context in
-            guard let context else { return OSStatus(eventNotHandledErr) }
-            let delegate=Unmanaged<AppDelegate>.fromOpaque(context).takeUnretainedValue()
-            Task { @MainActor in delegate.showDownloadLink() }
-            return noErr
-        },1,&event,context,&downloadHotKeyHandler)
-        if installed==noErr {
-            let identifier=EventHotKeyID(signature:0x54474E44,id:1)
-            state.webShortcutAvailable=RegisterEventHotKey(UInt32(kVK_ANSI_D),UInt32(controlKey|shiftKey),identifier,GetApplicationEventTarget(),0,&downloadHotKey)==noErr
+        let hotKey = HotKey(keyCode: Int(kVK_ANSI_D), modifiers: Int(controlKey | shiftKey)) { [weak self] in
+            Task { @MainActor in self?.showDownloadLink() }
         }
-        downloadModel.shortcutAvailable=state.webShortcutAvailable
+        downloadHotKey = hotKey
+        state.webShortcutAvailable = hotKey.isRegistered
+        downloadModel.shortcutAvailable = state.webShortcutAvailable
     }
     func applicationWillTerminate(_ notification:Notification) {
         windowManagement?.stop()
-        if let downloadHotKey { UnregisterEventHotKey(downloadHotKey) }
-        if let downloadHotKeyHandler { RemoveEventHandler(downloadHotKeyHandler) }
+        downloadHotKey?.invalidate()
+        downloadHotKey = nil
     }
     @objc func chooseFiles() {
         guard !state.working else { return }

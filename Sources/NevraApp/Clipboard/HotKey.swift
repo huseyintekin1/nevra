@@ -89,7 +89,7 @@ final class HotKey {
                 guard let event,
                       GetEventParameter(event, UInt32(kEventParamDirectObject), UInt32(typeEventHotKeyID), nil,
                         MemoryLayout<EventHotKeyID>.size, nil, &key) == noErr,
-                      key.signature == 0x5445_4E44 else { return noErr }
+                      key.signature == 0x5445_4E44 else { return OSStatus(eventNotHandledErr) }
                 let id = key.id
                 DispatchQueue.main.async { HotKey.dispatchEvent(id) }
                 return noErr

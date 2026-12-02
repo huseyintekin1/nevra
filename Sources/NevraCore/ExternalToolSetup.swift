@@ -71,7 +71,7 @@ public enum ExternalToolSetup {
         try fm.createDirectory(at:stage,withIntermediateDirectories:false);defer { try? fm.removeItem(at:stage) }
         let image=stage.appendingPathComponent("LibreOffice.dmg")
         try await CheckedToolDownload.fetch(URL(string:"https://download.documentfoundation.org/libreoffice/stable/26.8.3/mac/aarch64/LibreOffice_26.8.3_MacOS_aarch64.dmg")!,to:image,maximum:400*1024*1024) { progress($0.map{$0*0.8},"Downloading LibreOffice 26.8.3…") }
-        try verify(image,digest:"ca074e0b13571efb30a31fc531c5f95e997030637325e5d5de92d67aefdf0dfc")
+        try verify(image,digest:"66524a2350123ab7dfd48c76be86f3e8e371fb2e2acb606cd0e734e9aa455454")
         try token.check();try Task.checkCancellation();progress(nil,"Verifying and preparing office tools…")
         let mount=stage.appendingPathComponent("mount",isDirectory:true);try fm.createDirectory(at:mount,withIntermediateDirectories:false)
         try ProcessRunner.run(URL(fileURLWithPath:"/usr/bin/hdiutil"),["attach","-nobrowse","-readonly","-mountpoint",mount.path,image.path],token:token)

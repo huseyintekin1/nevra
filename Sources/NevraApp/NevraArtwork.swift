@@ -11,63 +11,68 @@ enum NevraArtwork {
     static func draw(in rect: NSRect, happy: Bool = false, monochrome: Bool = false) {
         guard let c = NSGraphicsContext.current?.cgContext else { return }
         c.saveGState(); defer { c.restoreGState() }
-        let s = min(rect.width, rect.height)
-        let ox = rect.minX + (rect.width - s) * 0.5
-        let oy = rect.minY + (rect.height - s) * 0.5
-        c.translateBy(x: ox, y: oy)
+        c.translateBy(x: rect.minX, y: rect.maxY)
+        c.scaleBy(x: rect.width, y: -rect.height)
 
         if monochrome {
             c.setFillColor(NSColor.black.cgColor)
             c.setStrokeColor(NSColor.black.cgColor)
-            c.addPath(CGPath(roundedRect: CGRect(x: 0.18 * s, y: 0.16 * s, width: 0.16 * s, height: 0.68 * s), cornerWidth: 0.07 * s, cornerHeight: 0.07 * s, transform: nil))
+            
+            // Left column
+            c.addPath(CGPath(roundedRect: CGRect(x: 0.18, y: 0.16, width: 0.16, height: 0.68), cornerWidth: 0.06, cornerHeight: 0.06, transform: nil))
             c.fillPath()
-            c.addPath(CGPath(roundedRect: CGRect(x: 0.66 * s, y: 0.16 * s, width: 0.16 * s, height: 0.68 * s), cornerWidth: 0.07 * s, cornerHeight: 0.07 * s, transform: nil))
+            
+            // Right column
+            c.addPath(CGPath(roundedRect: CGRect(x: 0.66, y: 0.16, width: 0.16, height: 0.68), cornerWidth: 0.06, cornerHeight: 0.06, transform: nil))
             c.fillPath()
-            c.setLineWidth(0.14 * s)
+            
+            // Diagonal bridge
+            c.setLineWidth(0.14)
             c.setLineCap(.round)
-            c.move(to: CGPoint(x: 0.26 * s, y: 0.75 * s))
-            c.addLine(to: CGPoint(x: 0.74 * s, y: 0.25 * s))
+            c.move(to: CGPoint(x: 0.26, y: 0.24))
+            c.addLine(to: CGPoint(x: 0.74, y: 0.76))
             c.strokePath()
         } else {
-            let bgRect = CGRect(x: 0.06 * s, y: 0.06 * s, width: 0.88 * s, height: 0.88 * s)
-            let squircle = CGPath(roundedRect: bgRect, cornerWidth: 0.20 * s, cornerHeight: 0.20 * s, transform: nil)
+            // Modern squircle frame with dark slate
+            let bgRect = CGRect(x: 0.06, y: 0.06, width: 0.88, height: 0.88)
+            let squircle = CGPath(roundedRect: bgRect, cornerWidth: 0.22, cornerHeight: 0.22, transform: nil)
             c.saveGState()
             c.addPath(squircle)
             c.clip()
-
+            
             let bgColors = [
                 NSColor(srgbRed: 0.10, green: 0.13, blue: 0.16, alpha: 1).cgColor,
                 NSColor(srgbRed: 0.04, green: 0.06, blue: 0.08, alpha: 1).cgColor
             ] as CFArray
             let bgGrad = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: bgColors, locations: [0, 1])!
-            c.drawLinearGradient(bgGrad, start: CGPoint(x: 0.5 * s, y: 0.95 * s), end: CGPoint(x: 0.5 * s, y: 0.05 * s), options: [])
+            c.drawLinearGradient(bgGrad, start: CGPoint(x: 0.5, y: 0.05), end: CGPoint(x: 0.5, y: 0.95), options: [])
             c.restoreGState()
 
+            // Subtle border
             c.setStrokeColor(NSColor.white.withAlphaComponent(0.10).cgColor)
-            c.setLineWidth(0.02 * s)
+            c.setLineWidth(0.02)
             c.addPath(squircle)
             c.strokePath()
 
-            // Crisp upright "N" monogram (bottom-up AppKit coords: y=0.705*s is top, y=0.295*s is bottom)
-            c.beginTransparencyLayer(auxiliaryInfo: nil)
-            c.setFillColor(NSColor.white.cgColor)
-            c.setStrokeColor(NSColor.white.cgColor)
-            c.addPath(CGPath(roundedRect: CGRect(x: 0.22 * s, y: 0.22 * s, width: 0.15 * s, height: 0.56 * s), cornerWidth: 0.075 * s, cornerHeight: 0.075 * s, transform: nil))
-            c.fillPath()
-            c.addPath(CGPath(roundedRect: CGRect(x: 0.63 * s, y: 0.22 * s, width: 0.15 * s, height: 0.56 * s), cornerWidth: 0.075 * s, cornerHeight: 0.075 * s, transform: nil))
-            c.fillPath()
+            // Emerald "N" Monogram
+            c.saveGState()
+            let nClip = CGMutablePath()
+            nClip.addRoundedRect(in: CGRect(x: 0.22, y: 0.22, width: 0.15, height: 0.56), cornerWidth: 0.06, cornerHeight: 0.06)
+            nClip.addRoundedRect(in: CGRect(x: 0.63, y: 0.22, width: 0.15, height: 0.56), cornerWidth: 0.06, cornerHeight: 0.06)
+            
+            let diag = CGMutablePath()
+            diag.move(to: CGPoint(x: 0.29, y: 0.28))
+            diag.addLine(to: CGPoint(x: 0.71, y: 0.72))
+            let strokedDiag = diag.copy(strokingWithWidth: 0.13, lineCap: .round, lineJoin: .round, miterLimit: 10)
+            nClip.addPath(strokedDiag)
+            
+            c.addPath(nClip)
+            c.clip()
 
-            c.setLineWidth(0.145 * s)
-            c.setLineCap(.round)
-            c.move(to: CGPoint(x: 0.295 * s, y: 0.705 * s))
-            c.addLine(to: CGPoint(x: 0.705 * s, y: 0.295 * s))
-            c.strokePath()
-
-            c.setBlendMode(.sourceIn)
             let monoColors = [cyan.cgColor, emerald.cgColor, deepEmerald.cgColor] as CFArray
             let monoGrad = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: monoColors, locations: [0, 0.45, 1.0])!
-            c.drawLinearGradient(monoGrad, start: CGPoint(x: 0.2 * s, y: 0.82 * s), end: CGPoint(x: 0.8 * s, y: 0.18 * s), options: [])
-            c.endTransparencyLayer()
+            c.drawLinearGradient(monoGrad, start: CGPoint(x: 0.2, y: 0.18), end: CGPoint(x: 0.8, y: 0.82), options: [])
+            c.restoreGState()
         }
     }
 

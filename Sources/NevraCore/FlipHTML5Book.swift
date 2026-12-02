@@ -138,8 +138,12 @@ public enum FlipHTML5Book {
             if (!p) continue;
             var src = (Array.isArray(p.n) && p.n[0]) || p.l || p.p || p.src || '';
             if (src) {
-              try { list.push(new URL(String(src), base).href); }
-              catch (e) { list.push(String(src)); }
+              src = String(src).replace(/^\.\//, '');
+              if (!/^https?:\/\//i.test(src) && src.indexOf('/') === -1) {
+                src = 'files/large/' + src;
+              }
+              try { list.push(new URL(src, base).href); }
+              catch (e) { list.push(src); }
             }
           }
           if (list.length === 0) return null;

@@ -4,11 +4,6 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
-	<key>CFBundleLocalizations</key>
-	<array>
-		<string>en</string>
-		<string>tr</string>
-	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Nevra</string>
 	<key>CFBundleDocumentTypes</key>
@@ -30,18 +25,23 @@
 	<string>NevraIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.nevra.app</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>tr</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>Nevra</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.7.12</string>
+	<string>0.7.17</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>43</string>
+	<string>44</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>
@@ -53,10 +53,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSHighResolutionCapable</key>
-	<true/>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>Nevra watches the Desktop to automatically catch new screenshots and hang them on your shelf.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
 	<key>SUAllowsAutomaticUpdates</key>
 	<false/>
 	<key>SUAutomaticallyUpdate</key>
@@ -66,11 +66,11 @@
 	<key>SUEnableSystemProfiling</key>
 	<false/>
 	<key>SUPublicEDKey</key>
-	<string>VPJpPpgXKda4c3ZOvP4zH8koa3ht1jm6lJWNBr+2saU=</string>
+	<string>DC4qPLMeOIRX+uu7n1HcyWZ8LcPQK08Uydwo4bugbzE=</string>
 	<key>SURequireSignedFeed</key>
 	<true/>
 	<key>SUScheduledCheckInterval</key>
-	<real>3600.0</real>
+	<real>3600</real>
 	<key>SUSignedFeedFailureExpirationInterval</key>
 	<integer>0</integer>
 	<key>SUVerifyUpdateBeforeExtraction</key>

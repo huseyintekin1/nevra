@@ -5,7 +5,7 @@
 	<key>FeedURL</key>
 	<string>https://github.com/huseyintekin1/nevra/releases/latest/download/appcast.xml</string>
 	<key>PublicEDKey</key>
-	<string>VPJpPpgXKda4c3ZOvP4zH8koa3ht1jm6lJWNBr+2saU=</string>
+	<string>DC4qPLMeOIRX+uu7n1HcyWZ8LcPQK08Uydwo4bugbzE=</string>
 	<key>PublicRepository</key>
 	<string>huseyintekin1/nevra</string>
 </dict>

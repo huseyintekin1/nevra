@@ -68,9 +68,11 @@ public enum FlipHTML5Book {
             progress(Double(index) / Double(total) * 0.85, "Downloading page \(index + 1) of \(total)…")
             var request = URLRequest(url: pageURL)
             request.setValue(info.url.absoluteString, forHTTPHeaderField: "Referer")
+            request.setValue("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15", forHTTPHeaderField: "User-Agent")
             let (data, response) = try await session.data(for: request)
-            guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode), !data.isEmpty else {
-                throw NevraError.failed("Failed to download page \(index + 1) of \(total).")
+            let statusCode = (response as? HTTPURLResponse)?.statusCode ?? -1
+            guard (200...299).contains(statusCode), !data.isEmpty else {
+                throw NevraError.failed("Failed to download page \(index + 1) of \(total) (HTTP \(statusCode)).")
             }
             let ext = pageURL.pathExtension.isEmpty ? "webp" : pageURL.pathExtension
             let fileURL = pagesDir.appendingPathComponent(String(format: "page_%05d.%@", index + 1, ext))
@@ -140,6 +142,7 @@ public enum FlipHTML5Book {
             if (src) {
               src = String(src);
               if (src.startsWith('./')) src = src.slice(2);
+              if (src.startsWith('/')) src = src.slice(1);
               if (!src.startsWith('http://') && !src.startsWith('https://') && src.indexOf('/') === -1) {
                 src = 'files/large/' + src;
               }

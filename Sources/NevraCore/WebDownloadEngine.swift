@@ -1,7 +1,7 @@
 import Foundation
 import UniformTypeIdentifiers
 
-public enum WebMediaKind:String,Codable,Sendable { case image,video,audio }
+public enum WebMediaKind:String,Codable,Sendable { case image,video,audio,pdf }
 public enum WebDownloadMode:String,CaseIterable,Sendable { case original,video,audioMP3
     public var title:String { switch self { case .original:return "Original file";case .video:return "Video";case .audioMP3:return "Audio · MP3" } }
 }
@@ -18,8 +18,9 @@ public struct WebMediaInfo:Sendable {
     public var imageWidth:Int? = nil
     public var imageHeight:Int? = nil
     public var photos:[WebPhoto] = []
+    public var pageURLs:[URL] = []
     public var skippedVideoCount:Int = 0
-    public var modes:[WebDownloadMode] { kind == .image ? [.original]:direct || kind == .audio ? [.original,.audioMP3]:[.video,.audioMP3] }
+    public var modes:[WebDownloadMode] { kind == .image || kind == .pdf ? [.original]:direct || kind == .audio ? [.original,.audioMP3]:[.video,.audioMP3] }
 }
 
 public enum WebDownloadEngine {
@@ -41,6 +42,9 @@ public enum WebDownloadEngine {
             let data=try await Task.detached { try WebDownloadProcess.run(Dependencies.executable("yt-dlp"),args,token:token,timeout:100) }.value
             try token.check();try Task.checkCancellation()
             return try InstagramPhotos.parse(data,url:url)
+        }
+        if FlipHTML5Book.isBookURL(url) {
+            return try await FlipHTML5Book.inspect(url,token:token)
         }
         if let cover=try await YouTubeThumbnail.resolve(url,token:token,fetch:{ candidate in
             var request=URLRequest(url:candidate);request.timeoutInterval=12
@@ -92,6 +96,8 @@ public enum WebDownloadEngine {
         let results:[URL]
         if !info.photos.isEmpty {
             results=try await InstagramPhotos.download(info,selected:selectedPhotos,directory:area.directory,token:token,progress:progress)
+        } else if !info.pageURLs.isEmpty {
+            results=try await FlipHTML5Book.downloadToPDF(info,directory:area.directory,token:token,progress:progress)
         } else if info.direct {
             results=try await downloadDirect(info,mode:mode,directory:area.directory,token:token,progress:progress)
         } else {

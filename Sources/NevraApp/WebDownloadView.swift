@@ -119,7 +119,7 @@ struct WebDownloadView:View {
                     }
                     if let info=model.info {
                         HStack(spacing:16) {
-                            Image(systemName:info.kind == .image ? "photo":info.kind == .audio ? "waveform":"play.rectangle").font(.system(size:30)).foregroundStyle(Color.nevra).frame(width:66,height:66).background(NevraPalette.sand,in:RoundedRectangle(cornerRadius:17))
+                            Image(systemName:info.kind == .pdf ? "doc.richtext":info.kind == .image ? "photo":info.kind == .audio ? "waveform":"play.rectangle").font(.system(size:30)).foregroundStyle(Color.nevra).frame(width:66,height:66).background(NevraPalette.sand,in:RoundedRectangle(cornerRadius:17))
                             VStack(alignment:.leading,spacing:6) {
                                 Text(info.title).font(.system(size:16,weight:.semibold,design:.rounded)).lineLimit(3).textSelection(.enabled)
                                 Text(details(info)).font(.caption).foregroundStyle(.secondary)

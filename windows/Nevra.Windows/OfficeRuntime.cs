@@ -36,8 +36,8 @@ public sealed class OfficeRuntime(string root)
         if(Executable is not null)return;Directory.CreateDirectory(root);var stage=Path.Combine(root,".office-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(stage);
         try
         {
-            var msi=Path.Combine(stage,"office.msi");await VerifiedDownload.FetchAsync(new("https://download.documentfoundation.org/libreoffice/stable/26.8.1/win/x86_64/LibreOffice_26.8.1_Win_x86-64.msi"),msi,600L*1024*1024,p=>progress?.Report(new(p*.75,"Downloading LibreOffice 26.8.1…")),token);
-            await using(var source=File.OpenRead(msi))if(Convert.ToHexString(await SHA256.HashDataAsync(source,token)).ToLowerInvariant()!="c6298b10cfa1748bcbedad94c62ce771e240e5021bfd6d7a967cd571b04b5312")throw new InvalidDataException("Office checksum mismatch. Nothing was installed.");
+            var msi=Path.Combine(stage,"office.msi");await VerifiedDownload.FetchAsync(new("https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/x86_64/LibreOffice_26.8.3_Win_x86-64.msi"),msi,600L*1024*1024,p=>progress?.Report(new(p*.75,"Downloading LibreOffice 26.8.1…")),token);
+            await using(var source=File.OpenRead(msi))if(Convert.ToHexString(await SHA256.HashDataAsync(source,token)).ToLowerInvariant()!="0e6918c273eabbdbbd800ee0dacbbf130a14c13c2e4cec861b06dd59e015bf94")throw new InvalidDataException("Office checksum mismatch. Nothing was installed.");
             var content=Path.Combine(stage,"content");Directory.CreateDirectory(content);await Task.Run(()=>MsiImage.Extract(msi,content,progress,token),token);
             var executable=Directory.GetFiles(content,"soffice.exe",SearchOption.AllDirectories).Single(p=>Path.GetFileName(Path.GetDirectoryName(p))=="program");var application=Directory.GetParent(Path.GetDirectoryName(executable)!)!.FullName;
             var runtimes=Path.Combine(content,".native-runtime");if(Directory.Exists(runtimes))foreach(var dll in Directory.EnumerateFiles(runtimes,"*.dll"))File.Copy(dll,Path.Combine(application,"program",Path.GetFileName(dll)),true);

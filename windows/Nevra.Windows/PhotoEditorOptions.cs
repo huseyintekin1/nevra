@@ -70,8 +70,8 @@ public sealed partial class ToolEditor
     }
     private UIElement ZoomablePreview(UIElement visual)
     {
-        var zoom=1d;var result=new StackPanel();var controls=new StackPanel{Orientation=Orientation.Horizontal};var viewbox=new Viewbox{Child=visual,Stretch=Stretch.Uniform,Width=600,Height=420};var scroll=new ScrollViewer{Content=viewbox,Height=420,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
-        void SetZoom(double value){zoom=Math.Clamp(value,.25,4);var height=Math.Clamp(ActualHeight-360,180,420);scroll.Height=height;viewbox.Width=Math.Max(100,scroll.ViewportWidth)*zoom;viewbox.Height=(scroll.ViewportHeight>0?scroll.ViewportHeight:height)*zoom;}
+        var zoom=1d;var updatingZoom=false;var result=new StackPanel();var controls=new StackPanel{Orientation=Orientation.Horizontal};var viewbox=new Viewbox{Child=visual,Stretch=Stretch.Uniform,Width=600,Height=420};var scroll=new ScrollViewer{Content=viewbox,Height=420,HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
+        void SetZoom(double value){if(updatingZoom)return;updatingZoom=true;try{zoom=Math.Clamp(value,.25,4);var height=Math.Clamp(ActualHeight-360,180,420);var width=(scroll.ViewportWidth>0?Math.Max(100,scroll.ViewportWidth):600)*zoom;var viewHeight=(scroll.ViewportHeight>0?scroll.ViewportHeight:height)*zoom;if(Math.Abs(scroll.Height-height)>1)scroll.Height=height;if(Math.Abs(viewbox.Width-width)>1)viewbox.Width=width;if(Math.Abs(viewbox.Height-viewHeight)>1)viewbox.Height=viewHeight;}finally{updatingZoom=false;}}
         var percent=L10n.Label(new TextBlock{Text="100%",VerticalAlignment=VerticalAlignment.Center,Foreground=Theme.Brush("Muted"),Margin=new(8,0,8,0)});
         void Apply(double value){SetZoom(value);percent.Text=$"{zoom*100:0}%";}
         resetPreviewZoom=()=>Apply(1);

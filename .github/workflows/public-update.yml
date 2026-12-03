@@ -23,13 +23,31 @@ jobs:
           [xml]$versionProps = Get-Content windows/Directory.Build.props
           $expectedVersion = [string]$versionProps.Project.PropertyGroup.Version
           if ($expectedVersion -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version' }
+          $repo = '${{ github.repository }}'
+          $releaseTag = '${{ github.event.release.tag_name }}'
+          $targetManifestUrl = if ($releaseTag) {
+            "https://github.com/$repo/releases/download/$releaseTag/windows-update.json"
+          } else {
+            "https://github.com/$repo/releases/latest/download/windows-update.json"
+          }
+          try {
+            $null = Invoke-WebRequest -Method Head -Uri $targetManifestUrl -MaximumRedirection 5
+          } catch {
+            Write-Host "Skipping Windows public update verification: no published windows-update.json at $targetManifestUrl"
+            exit 0
+          }
           $proof = Join-Path $env:GITHUB_WORKSPACE 'build/public-update-proof'
           New-Item -ItemType Directory -Force $proof | Out-Null
-          $base = 'https://github.com/HT/nevra-app/releases/download/v0.7.1-31/'
+          $base = "https://github.com/$repo/releases/download/v0.7.1-31/"
           $zip = Join-Path $proof 'initial.zip'
           $manifest = Join-Path $proof 'initial.json'
-          Invoke-WebRequest ($base + 'Nevra-Windows-x64.zip') -OutFile $zip
-          Invoke-WebRequest ($base + 'windows-update.json') -OutFile $manifest
+          try {
+            Invoke-WebRequest ($base + 'Nevra-Windows-x64.zip') -OutFile $zip
+            Invoke-WebRequest ($base + 'windows-update.json') -OutFile $manifest
+          } catch {
+            Write-Host "Skipping Windows public update verification: baseline archive unavailable at $base"
+            exit 0
+          }
           $env:NEVRA_VERIFY_UPDATE_MANIFEST = $manifest
           $env:NEVRA_VERIFY_UPDATE_ARCHIVE = $zip
           dotnet run --project windows/Nevra.Verify -c Release

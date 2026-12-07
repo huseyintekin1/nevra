@@ -1219,5 +1219,19 @@
   "Text Block": "Metin Bloğu",
   "Cut Region": "Kesilen Alan",
   "Erased Area": "Silinen Alan",
-  "Text Blocks": "Metin Blokları"
+  "Text Blocks": "Metin Blokları",
+  "Close": "Kapat",
+  "Lock Keyboard": "Klavyeyi Kilitle",
+  "Unlock Keyboard": "Klavye Kilidini Aç",
+  "Keyboard Clean Mode": "Klavye Temizleme Modu",
+  "Keyboard locked for cleaning": "Klavye temizlik için kilitlendi",
+  "Key presses are ignored while you clean. Mouse and trackpad still work.": "Temizlerken tuş basımları engellenir. Fare ve izleme dörtgeni çalışmaya devam eder.",
+  "No key presses blocked yet": "Henüz engellenen tuş yok",
+  "1 key press blocked": "1 tuş basımı engellendi",
+  "{0} key presses blocked": "{0} tuş basımı engellendi",
+  "Keyboard clean shortcut": "Klavye temizleme kısayolu",
+  "Lock or unlock the keyboard anytime with ⌃⇧K, or click Unlock Keyboard on screen while cleaning.": "İstediğiniz zaman ⌃⇧K ile klavyeyi kilitleyin; temizlerken ekrandaki Klavye Kilidini Aç düğmesine tıklayarak açın.",
+  "Keyboard clean shortcut (Ctrl+Shift+K)": "Klavye temizleme kısayolu (Ctrl+Shift+K)",
+  "Allow {0} once so Nevra can block key presses while you clean your keyboard.": "Klavyenizi temizlerken tuşları engelleyebilmek için {0} iznini bir kez verin.",
+  "Keyboard lock could not start. Check {0} permission in System Settings.": "Klavye kilidi başlatılamadı. Sistem Ayarları’ndan {0} iznini kontrol edin."
 }

@@ -10,6 +10,7 @@
 "%@ files, ready to go." = "%@ files, ready to go.";
 "%@ is enabled" = "%@ is enabled";
 "%@ items" = "%@ items";
+"%@ key presses blocked" = "%@ key presses blocked";
 "%@ selected" = "%@ selected";
 "%@ selected · Drag to carry files" = "%@ selected · Drag to carry files";
 "%@ ways to change it" = "%@ ways to change it";
@@ -24,13 +25,16 @@
 "%lld files, ready to go." = "%lld files, ready to go.";
 "%lld is enabled" = "%lld is enabled";
 "%lld items" = "%lld items";
+"%lld key presses blocked" = "%lld key presses blocked";
 "%lld selected" = "%lld selected";
 "%lld selected · Drag to carry files" = "%lld selected · Drag to carry files";
 "%lld ways to change it" = "%lld ways to change it";
 "%lld · Nevra" = "%lld · Nevra";
 "%lld · Original stays safe" = "%lld · Original stays safe";
 "1 ITEM" = "1 ITEM";
+"1 KEY PRESS BLOCKED" = "1 KEY PRESS BLOCKED";
 "1 item" = "1 item";
+"1 key press blocked" = "1 key press blocked";
 "1/3 LEFT · MIDDLE · RIGHT   /   1/2 LEFT · RIGHT   /   2/3 LEFT · RIGHT" = "1/3 LEFT · MIDDLE · RIGHT   /   1/2 LEFT · RIGHT   /   2/3 LEFT · RIGHT";
 "1/3 left · middle · right   /   1/2 left · right   /   2/3 left · right" = "1/3 left · middle · right   /   1/2 left · right   /   2/3 left · right";
 "1280 PX LONGEST EDGE" = "1280 PX LONGEST EDGE";
@@ -191,7 +195,9 @@
 "All metadata" = "All metadata";
 "All processing stays 100% private and offline." = "All processing stays 100% private and offline.";
 "All set. You’re ready to go." = "All set. You’re ready to go.";
+"Allow %@ once so Nevra can block key presses while you clean your keyboard." = "Allow %@ once so Nevra can block key presses while you clean your keyboard.";
 "Allow %@ once to move and resize other apps’ windows." = "Allow %@ once to move and resize other apps’ windows.";
+"Allow %lld once so Nevra can block key presses while you clean your keyboard." = "Allow %lld once so Nevra can block key presses while you clean your keyboard.";
 "Allow %lld once to move and resize other apps’ windows." = "Allow %lld once to move and resize other apps’ windows.";
 "Allow Folder…" = "Allow Folder…";
 "Allow Home Folder Access…" = "Allow Home Folder Access…";
@@ -391,6 +397,7 @@
 "CLIPBOARD IS BUSY. TRY PASTE AGAIN." = "CLIPBOARD IS BUSY. TRY PASTE AGAIN.";
 "CLIPBOARD LIBRARY" = "CLIPBOARD LIBRARY";
 "CLIPBOARD SHELVES" = "CLIPBOARD SHELVES";
+"CLOSE" = "CLOSE";
 "CLOSE FLOAT WITHOUT DELETING FILES" = "CLOSE FLOAT WITHOUT DELETING FILES";
 "CLOSE WINDOW" = "CLOSE WINDOW";
 "COLLAPSE FLOAT" = "COLLAPSE FLOAT";
@@ -571,6 +578,7 @@
 "Clipboard Shelves" = "Clipboard Shelves";
 "Clipboard is busy. Try Paste again." = "Clipboard is busy. Try Paste again.";
 "Clipboard is busy. Try again." = "Clipboard is busy. Try again.";
+"Close" = "Close";
 "Close Float without deleting files" = "Close Float without deleting files";
 "Close Window" = "Close Window";
 "Collapse Float" = "Collapse Float";
@@ -1161,6 +1169,11 @@
 "KEEP THE ORIGINAL PAGES" = "KEEP THE ORIGINAL PAGES";
 "KEEP THEM TOGETHER, OR GIVE EACH ONE A FRESH START." = "KEEP THEM TOGETHER, OR GIVE EACH ONE A FRESH START.";
 "KEEP THINGS\nMOVING." = "KEEP THINGS\nMOVING.";
+"KEY PRESSES ARE IGNORED WHILE YOU CLEAN. MOUSE AND TRACKPAD STILL WORK." = "KEY PRESSES ARE IGNORED WHILE YOU CLEAN. MOUSE AND TRACKPAD STILL WORK.";
+"KEYBOARD CLEAN MODE" = "KEYBOARD CLEAN MODE";
+"KEYBOARD CLEAN SHORTCUT" = "KEYBOARD CLEAN SHORTCUT";
+"KEYBOARD CLEAN SHORTCUT (CTRL+SHIFT+K)" = "KEYBOARD CLEAN SHORTCUT (CTRL+SHIFT+K)";
+"KEYBOARD LOCKED FOR CLEANING" = "KEYBOARD LOCKED FOR CLEANING";
 "Keep at least one clip." = "Keep at least one clip.";
 "Keep at least one page." = "Keep at least one page.";
 "Keep dragging\nDrop a file or link" = "Keep dragging\nDrop a file or link";
@@ -1175,6 +1188,13 @@
 "Keep the original pages" = "Keep the original pages";
 "Keep them together, or give each one a fresh start." = "Keep them together, or give each one a fresh start.";
 "Keep things\nmoving." = "Keep things\nmoving.";
+"Key presses are ignored while you clean. Mouse and trackpad still work." = "Key presses are ignored while you clean. Mouse and trackpad still work.";
+"Keyboard Clean Mode" = "Keyboard Clean Mode";
+"Keyboard clean shortcut" = "Keyboard clean shortcut";
+"Keyboard clean shortcut (Ctrl+Shift+K)" = "Keyboard clean shortcut (Ctrl+Shift+K)";
+"Keyboard lock could not start. Check %@ permission in System Settings." = "Keyboard lock could not start. Check %@ permission in System Settings.";
+"Keyboard lock could not start. Check %lld permission in System Settings." = "Keyboard lock could not start. Check %lld permission in System Settings.";
+"Keyboard locked for cleaning" = "Keyboard locked for cleaning";
 "LANDSCAPE" = "LANDSCAPE";
 "LANDSCAPE · 16:9" = "LANDSCAPE · 16:9";
 "LANGUAGE" = "LANGUAGE";
@@ -1204,6 +1224,8 @@
 "LITTLE TWEAKS.\nBIG DIFFERENCE." = "LITTLE TWEAKS.\nBIG DIFFERENCE.";
 "LITTLE TWEAKS. A WHOLE NEW LOOK." = "LITTLE TWEAKS. A WHOLE NEW LOOK.";
 "LOCAL BY DESIGN" = "LOCAL BY DESIGN";
+"LOCK KEYBOARD" = "LOCK KEYBOARD";
+"LOCK OR UNLOCK THE KEYBOARD ANYTIME WITH ⌃⇧K, OR CLICK UNLOCK KEYBOARD ON SCREEN WHILE CLEANING." = "LOCK OR UNLOCK THE KEYBOARD ANYTIME WITH ⌃⇧K, OR CLICK UNLOCK KEYBOARD ON SCREEN WHILE CLEANING.";
 "LOOKING FOR LITTLE SQUARES…" = "LOOKING FOR LITTLE SQUARES…";
 "LOUDNESS RANGE" = "LOUDNESS RANGE";
 "Landscape" = "Landscape";
@@ -1237,6 +1259,8 @@
 "Local by design" = "Local by design";
 "Local by design · MIT source\nVersion %@" = "Local by design · MIT source\nVersion %@";
 "Local by design · MIT source\nVersion %lld" = "Local by design · MIT source\nVersion %lld";
+"Lock Keyboard" = "Lock Keyboard";
+"Lock or unlock the keyboard anytime with ⌃⇧K, or click Unlock Keyboard on screen while cleaning." = "Lock or unlock the keyboard anytime with ⌃⇧K, or click Unlock Keyboard on screen while cleaning.";
 "Looking for little squares…" = "Looking for little squares…";
 "Loudness range" = "Loudness range";
 "MACOS REDUCE MOTION IS ON. NEVRA KEEPS MOTION OFF." = "MACOS REDUCE MOTION IS ON. NEVRA KEEPS MOTION OFF.";
@@ -1339,6 +1363,7 @@
 "NICELY DONE." = "NICELY DONE.";
 "NICELY DONE. 1 FILE IS READY." = "NICELY DONE. 1 FILE IS READY.";
 "NO FOLDERS ALLOWED YET." = "NO FOLDERS ALLOWED YET.";
+"NO KEY PRESSES BLOCKED YET" = "NO KEY PRESSES BLOCKED YET";
 "NO MATCHES. TRY A FILE NAME OR TOOL." = "NO MATCHES. TRY A FILE NAME OR TOOL.";
 "NO MATCHING REGIONS WERE DETECTED. YOU CAN STILL DRAW AREAS BY HAND." = "NO MATCHING REGIONS WERE DETECTED. YOU CAN STILL DRAW AREAS BY HAND.";
 "NO MEDIA OUTPUT WAS PRODUCED." = "NO MEDIA OUTPUT WAS PRODUCED.";
@@ -1380,6 +1405,7 @@
 "No QR codes found. Try a larger or sharper image." = "No QR codes found. Try a larger or sharper image.";
 "No QR codes this time." = "No QR codes this time.";
 "No folders allowed yet." = "No folders allowed yet.";
+"No key presses blocked yet" = "No key presses blocked yet";
 "No matches. Try a file name or tool." = "No matches. Try a file name or tool.";
 "No matching regions were detected. You can still draw areas by hand." = "No matching regions were detected. You can still draw areas by hand.";
 "No media output was produced." = "No media output was produced.";
@@ -2238,6 +2264,7 @@
 "UNDO LAST EDIT" = "UNDO LAST EDIT";
 "UNDO LAST MARK" = "UNDO LAST MARK";
 "UNIT" = "UNIT";
+"UNLOCK KEYBOARD" = "UNLOCK KEYBOARD";
 "UNSAFE DOWNLOAD REDIRECT." = "UNSAFE DOWNLOAD REDIRECT.";
 "UNSAFE UPDATE ENTRY." = "UNSAFE UPDATE ENTRY.";
 "UNSUPPORTED AUDIO FORMAT." = "UNSUPPORTED AUDIO FORMAT.";
@@ -2273,6 +2300,7 @@
 "Undo last edit" = "Undo last edit";
 "Undo last mark" = "Undo last mark";
 "Unit" = "Unit";
+"Unlock Keyboard" = "Unlock Keyboard";
 "Unsafe download redirect." = "Unsafe download redirect.";
 "Unsafe update entry." = "Unsafe update entry.";
 "Unsupported audio format." = "Unsupported audio format.";

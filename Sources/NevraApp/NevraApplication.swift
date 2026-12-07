@@ -113,6 +113,8 @@ enum NevraApplication {
     var downloadWindow:NSWindow?
     lazy var downloadModel=WebDownloadModel(state:state)
     private var downloadHotKey: HotKey?
+    private var keyboardLockHotKey: HotKey?
+    private let keyboardClean = KeyboardCleanController()
     private let successToast=SuccessToastController()
     var welcome:NSWindow?
     var monitor:DragMonitor!
@@ -131,6 +133,7 @@ enum NevraApplication {
             "actionsKey": "control",
             "wheelScale": 1.0,
             "windowManagementEnabled": true,
+            "keyboardLockShortcutEnabled": true,
             "clipboardEnabled": true,
             "textClipboardEnabled": true,
             "linkClipboardEnabled": true,
@@ -146,6 +149,7 @@ enum NevraApplication {
         appMenu.addItem(withTitle:"Download Link…",action:#selector(showDownloadLink),keyEquivalent:"")
         appMenu.addItem(withTitle:"Clipboard Shelves",action:#selector(toggleClipboard),keyEquivalent:"v")
         appMenu.addItem(withTitle:"Clipboard Library",action:#selector(showClipboardLibrary),keyEquivalent:"")
+        appMenu.addItem(withTitle:"Lock Keyboard",action:#selector(toggleKeyboardLock),keyEquivalent:"k")
         appMenu.addItem(withTitle:"Settings…",action:#selector(showSettings),keyEquivalent:",")
         appMenu.addItem(withTitle:"Welcome…",action:#selector(showWelcome),keyEquivalent:"")
         appMenu.addItem(withTitle:"Check for Updates…",action:#selector(checkForUpdates),keyEquivalent:"u")
@@ -154,6 +158,7 @@ enum NevraApplication {
         for item in appMenu.items {
             item.target=self
             if item.action == #selector(showDownloadLink) { item.keyEquivalent="d";item.keyEquivalentModifierMask=[.control,.shift] }
+            if item.action == #selector(toggleKeyboardLock) { item.keyEquivalent="k";item.keyEquivalentModifierMask=[.control,.shift] }
             if item.action == #selector(toggleClipboard) { item.keyEquivalentModifierMask=[.control,.option] }
         };let appItem=NSMenuItem();appItem.submenu=appMenu;mainMenu.addItem(appItem)
         let edit=NSMenu(title:"Edit")
@@ -167,6 +172,8 @@ enum NevraApplication {
         menu.addItem(withTitle:"Download Link…",action:#selector(showDownloadLink),keyEquivalent:"")
         menu.addItem(withTitle:"Clipboard Shelves",action:#selector(toggleClipboard),keyEquivalent:"")
         menu.addItem(withTitle:"Clipboard Library",action:#selector(showClipboardLibrary),keyEquivalent:"")
+        let lockMenuItem=menu.addItem(withTitle:"Lock Keyboard",action:#selector(toggleKeyboardLock),keyEquivalent:"k")
+        lockMenuItem.keyEquivalentModifierMask=[.control,.shift]
         menu.addItem(withTitle:"Enable Nevra",action:#selector(toggleEnabled),keyEquivalent:"").state = UserDefaults.standard.bool(forKey:"enabled") ? .on : .off
         menu.addItem(withTitle:"Settings…",action:#selector(showSettings),keyEquivalent:",")
         menu.addItem(withTitle:"Welcome…",action:#selector(showWelcome),keyEquivalent:"")
@@ -197,6 +204,7 @@ enum NevraApplication {
         updater.start()
         NotificationCenter.default.publisher(for:.showUpdateConnection).sink { [weak self] _ in self?.showUpdateConnection() }.store(in:&updateObservations)
         NotificationCenter.default.publisher(for:.showToolSetup).sink { [weak self] _ in self?.showToolSetup() }.store(in:&updateObservations)
+        NotificationCenter.default.publisher(for:.nevraKeyboardLockShortcutChanged).sink { [weak self] _ in self?.registerKeyboardLockShortcut() }.store(in:&updateObservations)
         wheel=WheelController(state:state)
         monitor=DragMonitor(onEnd:{ [weak self] in self?.wheel.endDrag() }) { [weak self] urls,mode,point in self?.wheel.show(inputs:urls,mode:mode,at:point) }
         windowManagement=WindowManagementController(fileWheelIsVisible:{ [weak self] in self?.wheel.panel?.isVisible == true })
@@ -208,6 +216,7 @@ enum NevraApplication {
         state.onWebDownload = { [weak self] url,mode in self?.showWebDownload(url,mode:mode) }
         state.onWebDrop = { [weak self] urls in self?.wheel.show(inputs:urls,mode:.tools,at:NSEvent.mouseLocation,keyboard:true) }
         registerDownloadShortcut()
+        registerKeyboardLockShortcut()
         clipboard.start()
         homeKeyboardMonitor=NSEvent.addLocalMonitorForEvents(matching:.keyDown) { [weak self] event in
             guard let self,event.window===self.home,self.home?.isKeyWindow==true else{return event}
@@ -270,10 +279,21 @@ enum NevraApplication {
         state.webShortcutAvailable = hotKey.isRegistered
         downloadModel.shortcutAvailable = state.webShortcutAvailable
     }
+    private func registerKeyboardLockShortcut() {
+        keyboardLockHotKey?.invalidate()
+        keyboardLockHotKey = nil
+        guard UserDefaults.standard.bool(forKey: "keyboardLockShortcutEnabled") else { return }
+        keyboardLockHotKey = HotKey(keyCode: Int(kVK_ANSI_K), modifiers: Int(controlKey | shiftKey)) { [weak self] in
+            Task { @MainActor in self?.toggleKeyboardLock() }
+        }
+    }
     func applicationWillTerminate(_ notification:Notification) {
+        keyboardClean.unlock()
         windowManagement?.stop()
         downloadHotKey?.invalidate()
         downloadHotKey = nil
+        keyboardLockHotKey?.invalidate()
+        keyboardLockHotKey = nil
     }
     @objc func chooseFiles() {
         guard !state.working else { return }
@@ -315,7 +335,12 @@ enum NevraApplication {
         updateConnection?.contentMinSize=NSSize(width:560,height:570)
         updateConnection?.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
     }
-    func menuNeedsUpdate(_ menu:NSMenu) { menu.items.first(where:{$0.action == #selector(toggleEnabled)})?.state=UserDefaults.standard.bool(forKey:"enabled") ? .on:.off }
+    func menuNeedsUpdate(_ menu:NSMenu) {
+        menu.items.first(where:{$0.action == #selector(toggleEnabled)})?.state=UserDefaults.standard.bool(forKey:"enabled") ? .on:.off
+        let lockTitle = keyboardClean.isLocked ? "Unlock Keyboard" : "Lock Keyboard"
+        menu.items.first(where:{$0.action == #selector(toggleKeyboardLock)}).map { L10n.menuTitle($0,source:lockTitle) }
+    }
+    @objc func toggleKeyboardLock() { keyboardClean.toggle() }
     @objc func toggleClipboard() { clipboard.togglePanel() }
     @objc func showClipboardLibrary() { clipboard.openLibrary() }
     @objc func quit() { NSApp.terminate(nil) }

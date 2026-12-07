@@ -10,6 +10,7 @@
 "%@ files, ready to go." = "%@ dosya hazır.";
 "%@ is enabled" = "%@ etkinleştirildi";
 "%@ items" = "%@ öğe";
+"%@ key presses blocked" = "%@ tuş basımı engellendi";
 "%@ selected" = "%@ seçili";
 "%@ selected · Drag to carry files" = "%@ seçili · Dosyaları taşımak için sürükle";
 "%@ ways to change it" = "%@ farklı biçime çevir";
@@ -24,13 +25,16 @@
 "%lld files, ready to go." = "%lld dosya hazır.";
 "%lld is enabled" = "%lld etkinleştirildi";
 "%lld items" = "%lld öğe";
+"%lld key presses blocked" = "%lld tuş basımı engellendi";
 "%lld selected" = "%lld seçili";
 "%lld selected · Drag to carry files" = "%lld seçili · Dosyaları taşımak için sürükle";
 "%lld ways to change it" = "%lld farklı biçime çevir";
 "%lld · Nevra" = "%lld · Nevra";
 "%lld · Original stays safe" = "%lld · Orijinal dosyan güvende";
 "1 ITEM" = "1 ÖĞE";
+"1 KEY PRESS BLOCKED" = "1 TUŞ BASIMI ENGELLENDİ";
 "1 item" = "1 öğe";
+"1 key press blocked" = "1 tuş basımı engellendi";
 "1/3 LEFT · MIDDLE · RIGHT   /   1/2 LEFT · RIGHT   /   2/3 LEFT · RIGHT" = "1/3 SOL · ORTA · SAĞ   /   1/2 SOL · SAĞ   /   2/3 SOL · SAĞ";
 "1/3 left · middle · right   /   1/2 left · right   /   2/3 left · right" = "1/3 sol · orta · sağ   /   1/2 sol · sağ   /   2/3 sol · sağ";
 "1280 PX LONGEST EDGE" = "UZUN KENAR 1280 PX";
@@ -191,7 +195,9 @@
 "All metadata" = "Tüm meta veriler";
 "All processing stays 100% private and offline." = "Tüm işlemler %100 yerel ve gizli kalır.";
 "All set. You’re ready to go." = "Her şey hazır.";
+"Allow %@ once so Nevra can block key presses while you clean your keyboard." = "Klavyenizi temizlerken tuşları engelleyebilmek için %@ iznini bir kez verin.";
 "Allow %@ once to move and resize other apps’ windows." = "Diğer uygulamaların pencerelerini taşımak ve yeniden boyutlandırmak için %@ iznini bir kez verin.";
+"Allow %lld once so Nevra can block key presses while you clean your keyboard." = "Klavyenizi temizlerken tuşları engelleyebilmek için %lld iznini bir kez verin.";
 "Allow %lld once to move and resize other apps’ windows." = "Diğer uygulamaların pencerelerini taşımak ve yeniden boyutlandırmak için %lld iznini bir kez verin.";
 "Allow Folder…" = "Klasöre İzin Ver…";
 "Allow Home Folder Access…" = "Ana Klasöre Erişim İzni Ver…";
@@ -391,6 +397,7 @@
 "CLIPBOARD IS BUSY. TRY PASTE AGAIN." = "PANO MEŞGUL. YENİDEN YAPIŞTIRMAYI DENE.";
 "CLIPBOARD LIBRARY" = "PANO KİTAPLIĞI";
 "CLIPBOARD SHELVES" = "PANO RAFLARI";
+"CLOSE" = "KAPAT";
 "CLOSE FLOAT WITHOUT DELETING FILES" = "DOSYALARI SİLMEDEN FLOAT’I KAPAT";
 "CLOSE WINDOW" = "PENCEREYİ KAPAT";
 "COLLAPSE FLOAT" = "FLOAT’I DARALT";
@@ -571,6 +578,7 @@
 "Clipboard Shelves" = "Pano Rafları";
 "Clipboard is busy. Try Paste again." = "Pano meşgul. Yeniden yapıştırmayı dene.";
 "Clipboard is busy. Try again." = "Pano meşgul. Tekrar dene.";
+"Close" = "Kapat";
 "Close Float without deleting files" = "Dosyaları silmeden Float’ı kapat";
 "Close Window" = "Pencereyi Kapat";
 "Collapse Float" = "Float’ı daralt";
@@ -1161,6 +1169,11 @@
 "KEEP THE ORIGINAL PAGES" = "ORİJİNAL SAYFALARI KORU";
 "KEEP THEM TOGETHER, OR GIVE EACH ONE A FRESH START." = "İSTERSEN BİRLİKTE İŞLE, İSTERSEN TEK TEK.";
 "KEEP THINGS\nMOVING." = "İŞLERİ\nAKIŞINA BIRAK.";
+"KEY PRESSES ARE IGNORED WHILE YOU CLEAN. MOUSE AND TRACKPAD STILL WORK." = "TEMİZLERKEN TUŞ BASIMLARI ENGELLENİR. FARE VE İZLEME DÖRTGENİ ÇALIŞMAYA DEVAM EDER.";
+"KEYBOARD CLEAN MODE" = "KLAVYE TEMİZLEME MODU";
+"KEYBOARD CLEAN SHORTCUT" = "KLAVYE TEMİZLEME KISAYOLU";
+"KEYBOARD CLEAN SHORTCUT (CTRL+SHIFT+K)" = "KLAVYE TEMİZLEME KISAYOLU (CTRL+SHIFT+K)";
+"KEYBOARD LOCKED FOR CLEANING" = "KLAVYE TEMİZLİK İÇİN KİLİTLENDİ";
 "Keep at least one clip." = "En az bir klip bırak.";
 "Keep at least one page." = "En az bir sayfa bırak.";
 "Keep dragging\nDrop a file or link" = "Sürüklemeye devam et\nDosya veya bağlantı bırak";
@@ -1175,6 +1188,13 @@
 "Keep the original pages" = "Orijinal sayfaları koru";
 "Keep them together, or give each one a fresh start." = "İstersen birlikte işle, istersen tek tek.";
 "Keep things\nmoving." = "İşleri\nakışına bırak.";
+"Key presses are ignored while you clean. Mouse and trackpad still work." = "Temizlerken tuş basımları engellenir. Fare ve izleme dörtgeni çalışmaya devam eder.";
+"Keyboard Clean Mode" = "Klavye Temizleme Modu";
+"Keyboard clean shortcut" = "Klavye temizleme kısayolu";
+"Keyboard clean shortcut (Ctrl+Shift+K)" = "Klavye temizleme kısayolu (Ctrl+Shift+K)";
+"Keyboard lock could not start. Check %@ permission in System Settings." = "Klavye kilidi başlatılamadı. Sistem Ayarları’ndan %@ iznini kontrol edin.";
+"Keyboard lock could not start. Check %lld permission in System Settings." = "Klavye kilidi başlatılamadı. Sistem Ayarları’ndan %lld iznini kontrol edin.";
+"Keyboard locked for cleaning" = "Klavye temizlik için kilitlendi";
 "LANDSCAPE" = "YATAY";
 "LANDSCAPE · 16:9" = "YATAY · 16:9";
 "LANGUAGE" = "DİL";
@@ -1204,6 +1224,8 @@
 "LITTLE TWEAKS.\nBIG DIFFERENCE." = "KÜÇÜK DOKUNUŞLAR.\nBÜYÜK FARKLAR.";
 "LITTLE TWEAKS. A WHOLE NEW LOOK." = "KÜÇÜK DOKUNUŞLAR. YEPYENİ BİR GÖRÜNÜM.";
 "LOCAL BY DESIGN" = "VERİLERİN CİHAZINDA KALIR";
+"LOCK KEYBOARD" = "KLAVYEYİ KİLİTLE";
+"LOCK OR UNLOCK THE KEYBOARD ANYTIME WITH ⌃⇧K, OR CLICK UNLOCK KEYBOARD ON SCREEN WHILE CLEANING." = "İSTEDİĞİNİZ ZAMAN ⌃⇧K İLE KLAVYEYİ KİLİTLEYİN; TEMİZLERKEN EKRANDAKİ KLAVYE KİLİDİNİ AÇ DÜĞMESİNE TIKLAYARAK AÇIN.";
 "LOOKING FOR LITTLE SQUARES…" = "QR KODLARI ARANIYOR…";
 "LOUDNESS RANGE" = "SES DÜZEYİ ARALIĞI";
 "Landscape" = "Yatay";
@@ -1237,6 +1259,8 @@
 "Local by design" = "Verilerin cihazında kalır";
 "Local by design · MIT source\nVersion %@" = "Verilerin cihazında kalır · MIT lisanslı kaynak kodu\nSürüm %@";
 "Local by design · MIT source\nVersion %lld" = "Verilerin cihazında kalır · MIT lisanslı kaynak kodu\nSürüm %lld";
+"Lock Keyboard" = "Klavyeyi Kilitle";
+"Lock or unlock the keyboard anytime with ⌃⇧K, or click Unlock Keyboard on screen while cleaning." = "İstediğiniz zaman ⌃⇧K ile klavyeyi kilitleyin; temizlerken ekrandaki Klavye Kilidini Aç düğmesine tıklayarak açın.";
 "Looking for little squares…" = "QR kodları aranıyor…";
 "Loudness range" = "Ses düzeyi aralığı";
 "MACOS REDUCE MOTION IS ON. NEVRA KEEPS MOTION OFF." = "MACOS HAREKETİ AZALT AÇIK. NEVRA ANİMASYONLARI KAPALI TUTAR.";
@@ -1339,6 +1363,7 @@
 "NICELY DONE." = "HAZIR, ELİNE SAĞLIK!";
 "NICELY DONE. 1 FILE IS READY." = "HAZIR! 1 DOSYAN HAZIR.";
 "NO FOLDERS ALLOWED YET." = "HENÜZ İZİN VERİLEN KLASÖR YOK.";
+"NO KEY PRESSES BLOCKED YET" = "HENÜZ ENGELLENEN TUŞ YOK";
 "NO MATCHES. TRY A FILE NAME OR TOOL." = "EŞLEŞME BULUNAMADI. DOSYA ADI VEYA ARAÇ ADIYLA ARA.";
 "NO MATCHING REGIONS WERE DETECTED. YOU CAN STILL DRAW AREAS BY HAND." = "EŞLEŞEN BÖLGE BULUNAMADI. ALANLARI YİNE DE ELLE ÇİZEBİLİRSİN.";
 "NO MEDIA OUTPUT WAS PRODUCED." = "MEDYA ÇIKTISI OLUŞMADI.";
@@ -1380,6 +1405,7 @@
 "No QR codes found. Try a larger or sharper image." = "QR kodu bulunamadı. Daha büyük veya daha net bir görsel dene.";
 "No QR codes this time." = "QR kodu bulunamadı.";
 "No folders allowed yet." = "Henüz izin verilen klasör yok.";
+"No key presses blocked yet" = "Henüz engellenen tuş yok";
 "No matches. Try a file name or tool." = "Eşleşme bulunamadı. Dosya adı veya araç adıyla ara.";
 "No matching regions were detected. You can still draw areas by hand." = "Eşleşen bölge bulunamadı. Alanları yine de elle çizebilirsin.";
 "No media output was produced." = "Medya çıktısı oluşmadı.";
@@ -2238,6 +2264,7 @@
 "UNDO LAST EDIT" = "SON DÜZENLEMEYİ GERİ AL";
 "UNDO LAST MARK" = "SON İŞARETİ GERİ AL";
 "UNIT" = "BİRİM";
+"UNLOCK KEYBOARD" = "KLAVYE KİLİDİNİ AÇ";
 "UNSAFE DOWNLOAD REDIRECT." = "GÜVENLİ OLMAYAN İNDİRME YÖNLENDİRMESİ.";
 "UNSAFE UPDATE ENTRY." = "GÜNCELLEMEDE GÜVENLİ OLMAYAN BİR ÖĞE VAR.";
 "UNSUPPORTED AUDIO FORMAT." = "DESTEKLENMEYEN SES BİÇİMİ.";
@@ -2273,6 +2300,7 @@
 "Undo last edit" = "Son düzenlemeyi geri al";
 "Undo last mark" = "Son işareti geri al";
 "Unit" = "Birim";
+"Unlock Keyboard" = "Klavye Kilidini Aç";
 "Unsafe download redirect." = "Güvenli olmayan indirme yönlendirmesi.";
 "Unsafe update entry." = "Güncellemede güvenli olmayan bir öğe var.";
 "Unsupported audio format." = "Desteklenmeyen ses biçimi.";

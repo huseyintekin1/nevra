@@ -28,6 +28,7 @@ struct SettingsView:View {
     @AppStorage("appAppearance") private var appAppearance="system"
     @AppStorage("appLanguage") private var appLanguage="en"
     @AppStorage("windowManagementEnabled") private var windowManagementEnabled=true
+    @AppStorage("keyboardLockShortcutEnabled") private var keyboardLockShortcutEnabled=true
     @State private var windowAccessibility=AXIsProcessTrusted()
     @Environment(\.accessibilityReduceMotion) private var systemReducedMotion
     init(updater:AppUpdater,showingUpdates:Bool=false,initialSection:SettingsSection = .general) {
@@ -133,6 +134,15 @@ struct SettingsView:View {
                 }.padding(10)
             } label: { LText("Window management") }
             .onReceive(Timer.publish(every:2,on:.main,in:.common).autoconnect()) { _ in windowAccessibility=AXIsProcessTrusted() }
+            GroupBox {
+                VStack(alignment:.leading,spacing:10) {
+                    Toggle(isOn:Binding(get:{keyboardLockShortcutEnabled},set:{keyboardLockShortcutEnabled=$0;NotificationCenter.default.post(name:.nevraKeyboardLockShortcutChanged,object:nil)})) {
+                        LText("Keyboard clean shortcut")
+                    }
+                    LText("Lock or unlock the keyboard anytime with ⌃⇧K, or click Unlock Keyboard on screen while cleaning.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }.padding(10)
+            } label: { LText("Keyboard Clean Mode") }
             GroupBox {
                 VStack(spacing:16) {
                     HStack { LText("Float Behaviour");Spacer();Picker("Float behavior",selection:$floatBehavior) { LText("Create a New Float").tag("createNew");LText("Add Files to an Existing Float").tag("addToExisting") }.labelsHidden().frame(maxWidth:240) }

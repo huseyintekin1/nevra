@@ -17,6 +17,9 @@ try
     try{LocalizationChecks.Run(Check,languageRoot);}finally{Directory.Delete(languageRoot,true);}
     await DownloadChecks.Run(Check,root);
     ToolSetupChecks.Run(Check,root);
+    Check(KeyboardCleanPolicy.ShouldBlockMessage(KeyboardCleanPolicy.WmKeyDown)&&KeyboardCleanPolicy.ShouldBlockMessage(KeyboardCleanPolicy.WmKeyUp)&&KeyboardCleanPolicy.ShouldBlockMessage(KeyboardCleanPolicy.WmSysKeyDown)&&KeyboardCleanPolicy.ShouldBlockMessage(KeyboardCleanPolicy.WmSysKeyUp),"KeyboardCleanPolicy must block keyboard messages");
+    Check(!KeyboardCleanPolicy.ShouldBlockMessage(0x0200)&&!KeyboardCleanPolicy.ShouldBlockMessage(0x0201)&&!KeyboardCleanPolicy.ShouldBlockMessage(0x020A),"KeyboardCleanPolicy must not block mouse messages");
+    Check(KeyboardCleanPolicy.ShouldCountKeyPress(KeyboardCleanPolicy.WmKeyDown)&&KeyboardCleanPolicy.ShouldCountKeyPress(KeyboardCleanPolicy.WmSysKeyDown)&&!KeyboardCleanPolicy.ShouldCountKeyPress(KeyboardCleanPolicy.WmKeyUp),"KeyboardCleanPolicy key press counter must only count key down");
     var parityRoot=Path.Combine(root,"Parity");Directory.CreateDirectory(parityRoot);try{ParityChecks.Run(Check,parityRoot);}finally{Directory.Delete(parityRoot,true);}
     Check(FeatureCatalog.IsVideo("Clip.m4v")&&FeatureCatalog.IsAudio("Clip.aac"),"Media preview classification differs from Mac aliases");
     foreach(var area in new[]{new WindowFrame(0,24,1511,910),new WindowFrame(-1920,-1030,1920,1006),new WindowFrame(1512,40,1727,1090)})

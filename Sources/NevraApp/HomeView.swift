@@ -61,13 +61,29 @@ struct HomeView:View {
                         Spacer()
                     }.padding(.top,8).nevraEntrance()
                     dropZone.nevraEntrance(delay:0.04)
-                    Button { state.onWebDownload?(WebLinkPayload.clipboardLink(),.video) } label:{
-                        HStack(spacing:12) {
-                            Image(systemName:"arrow.down.circle.fill").font(.system(size:25)).foregroundStyle(Color.nevra)
-                            VStack(alignment:.leading,spacing:4) { Text("Download a link").font(.system(size:14,weight:.bold,design:.rounded));Text("Video, audio, or an image. Straight into your tools.").font(.caption).foregroundStyle(.secondary) }
-                            Spacer();if state.webShortcutAvailable { Text("⌃⇧D").font(.system(size:13,weight:.semibold)).foregroundStyle(.secondary) }
-                        }.padding(18).frame(maxWidth:.infinity,alignment:.leading).nevraCard()
-                    }.buttonStyle(.plain).accessibilityLabel("Download a link")
+                    HStack(alignment:.center,spacing:14) {
+                        Button { state.onWebDownload?(WebLinkPayload.clipboardLink(),.video) } label:{
+                            HStack(spacing:12) {
+                                Image(systemName:"arrow.down.circle.fill").font(.system(size:24)).foregroundStyle(Color.nevra)
+                                VStack(alignment:.leading,spacing:4) {
+                                    LText("Download a link").font(.system(size:14,weight:.bold,design:.rounded)).fixedSize(horizontal:false,vertical:true)
+                                    LText("Video, audio, or an image. Straight into your tools.").font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                                }
+                                Spacer(minLength:0)
+                                if state.webShortcutAvailable { Text("⌃⇧D").font(.system(size:12,weight:.semibold)).foregroundStyle(.secondary) }
+                            }.padding(16).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.leading).nevraCard()
+                        }.buttonStyle(.plain).accessibilityLabel(Text(verbatim: L10n.text("Download a link")))
+                        Button { state.onScreenMirror?() } label:{
+                            HStack(spacing:12) {
+                                Image(systemName:"tv.and.mediabox").font(.system(size:22)).foregroundStyle(Color.nevra)
+                                VStack(alignment:.leading,spacing:4) {
+                                    LText("Mirror screen to TV").font(.system(size:14,weight:.bold,design:.rounded)).fixedSize(horizontal:false,vertical:true)
+                                    LText("Wireless display via browser or QR code.").font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                                }
+                                Spacer(minLength:0)
+                            }.padding(16).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.leading).nevraCard()
+                        }.buttonStyle(.plain).accessibilityLabel(Text(verbatim: L10n.text("Mirror screen to TV")))
+                    }.fixedSize(horizontal:false,vertical:true)
                     if !state.inputs.isEmpty {
                         selectionActions.transition(.opacity.combined(with:.move(edge:.top)))
                     }

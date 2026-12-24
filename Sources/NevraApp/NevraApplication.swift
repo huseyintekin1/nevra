@@ -112,6 +112,8 @@ enum NevraApplication {
     private var toolSetupOffered=false
     var downloadWindow:NSWindow?
     lazy var downloadModel=WebDownloadModel(state:state)
+    var screenMirrorWindow:NSWindow?
+    lazy var screenMirrorModel=ScreenMirrorModel()
     private var downloadHotKey: HotKey?
     private var keyboardLockHotKey: HotKey?
     private let keyboardClean = KeyboardCleanController()
@@ -147,6 +149,7 @@ enum NevraApplication {
         appMenu.addItem(withTitle:"Find in Library…",action:#selector(findInLibrary),keyEquivalent:"f")
         appMenu.addItem(withTitle:"Choose Files…",action:#selector(chooseFiles),keyEquivalent:"o")
         appMenu.addItem(withTitle:"Download Link…",action:#selector(showDownloadLink),keyEquivalent:"")
+        appMenu.addItem(withTitle:"Mirror Screen to TV…",action:#selector(showScreenMirror),keyEquivalent:"")
         appMenu.addItem(withTitle:"Clipboard Shelves",action:#selector(toggleClipboard),keyEquivalent:"v")
         appMenu.addItem(withTitle:"Clipboard Library",action:#selector(showClipboardLibrary),keyEquivalent:"")
         appMenu.addItem(withTitle:"Lock Keyboard",action:#selector(toggleKeyboardLock),keyEquivalent:"k")
@@ -170,6 +173,7 @@ enum NevraApplication {
         menu.addItem(NSMenuItem.separator())
         menu.addItem(withTitle:"Choose Files…",action:#selector(chooseFiles),keyEquivalent:"o")
         menu.addItem(withTitle:"Download Link…",action:#selector(showDownloadLink),keyEquivalent:"")
+        menu.addItem(withTitle:"Mirror Screen to TV…",action:#selector(showScreenMirror),keyEquivalent:"")
         menu.addItem(withTitle:"Clipboard Shelves",action:#selector(toggleClipboard),keyEquivalent:"")
         menu.addItem(withTitle:"Clipboard Library",action:#selector(showClipboardLibrary),keyEquivalent:"")
         let lockMenuItem=menu.addItem(withTitle:"Lock Keyboard",action:#selector(toggleKeyboardLock),keyEquivalent:"k")
@@ -214,6 +218,7 @@ enum NevraApplication {
         }
         state.onOpenWheel = { [weak self] in self?.wheel.show(inputs:self?.state.inputs ?? [],mode:.tools,at:NSEvent.mouseLocation,keyboard:true) }
         state.onWebDownload = { [weak self] url,mode in self?.showWebDownload(url,mode:mode) }
+        state.onScreenMirror = { [weak self] in self?.showScreenMirror() }
         state.onWebDrop = { [weak self] urls in self?.wheel.show(inputs:urls,mode:.tools,at:NSEvent.mouseLocation,keyboard:true) }
         registerDownloadShortcut()
         registerKeyboardLockShortcut()
@@ -261,6 +266,14 @@ enum NevraApplication {
         }
         toolSetupWindow?.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
     }
+    @objc func showScreenMirror() {
+        if screenMirrorWindow == nil {
+            screenMirrorWindow=makeToolWindow(title:"Mirror Screen to TV",size:NSSize(width:640,height:580),view:ScreenMirrorView(model:screenMirrorModel))
+            screenMirrorWindow?.contentMinSize=NSSize(width:600,height:520)
+        }
+        screenMirrorModel.refreshEnvironment()
+        screenMirrorWindow?.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
+    }
     @objc func showDownloadLink() { showWebDownload(WebLinkPayload.clipboardLink(),mode:.video) }
     func showWebDownload(_ url:URL?,mode:WebDownloadMode) {
         if downloadWindow == nil {
@@ -288,6 +301,7 @@ enum NevraApplication {
         }
     }
     func applicationWillTerminate(_ notification:Notification) {
+        screenMirrorModel.stop()
         keyboardClean.unlock()
         windowManagement?.stop()
         downloadHotKey?.invalidate()

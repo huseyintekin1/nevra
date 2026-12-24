@@ -44,6 +44,7 @@ struct JobRecord:Codable,Identifiable {
     var onChooseFiles:(()->Void)?
     var onSettings:(()->Void)?
     var onWebDownload:((URL?,WebDownloadMode)->Void)?
+    var onScreenMirror:(()->Void)?
     var onWebDrop:(([URL])->Void)?
     @Published var webShortcutAvailable=false
     var onShowTool:((ToolKind)->Void)?

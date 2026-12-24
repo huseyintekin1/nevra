@@ -13,6 +13,7 @@
 "%@ key presses blocked" = "%@ tuş basımı engellendi";
 "%@ selected" = "%@ seçili";
 "%@ selected · Drag to carry files" = "%@ seçili · Dosyaları taşımak için sürükle";
+"%@ viewers connected" = "%@ izleyici bağlı";
 "%@ ways to change it" = "%@ farklı biçime çevir";
 "%@ · Nevra" = "%@ · Nevra";
 "%@ · Original stays safe" = "%@ · Orijinal dosyan güvende";
@@ -28,13 +29,16 @@
 "%lld key presses blocked" = "%lld tuş basımı engellendi";
 "%lld selected" = "%lld seçili";
 "%lld selected · Drag to carry files" = "%lld seçili · Dosyaları taşımak için sürükle";
+"%lld viewers connected" = "%lld izleyici bağlı";
 "%lld ways to change it" = "%lld farklı biçime çevir";
 "%lld · Nevra" = "%lld · Nevra";
 "%lld · Original stays safe" = "%lld · Orijinal dosyan güvende";
 "1 ITEM" = "1 ÖĞE";
 "1 KEY PRESS BLOCKED" = "1 TUŞ BASIMI ENGELLENDİ";
+"1 VIEWER CONNECTED" = "1 İZLEYİCİ BAĞLI";
 "1 item" = "1 öğe";
 "1 key press blocked" = "1 tuş basımı engellendi";
+"1 viewer connected" = "1 izleyici bağlı";
 "1/3 LEFT · MIDDLE · RIGHT   /   1/2 LEFT · RIGHT   /   2/3 LEFT · RIGHT" = "1/3 SOL · ORTA · SAĞ   /   1/2 SOL · SAĞ   /   2/3 SOL · SAĞ";
 "1/3 left · middle · right   /   1/2 left · right   /   2/3 left · right" = "1/3 sol · orta · sağ   /   1/2 sol · sağ   /   2/3 sol · sağ";
 "1280 PX LONGEST EDGE" = "UZUN KENAR 1280 PX";
@@ -418,6 +422,7 @@
 "COMPRESSION REQUIRES A KNOWN DURATION." = "SIKIŞTIRMA İÇİN SÜRENİN BİLİNMESİ GEREKİYOR.";
 "COMPRESSION SETTINGS" = "SIKIŞTIRMA AYARLARI";
 "COMPRESSION STRENGTH" = "SIKIŞTIRMA GÜCÜ";
+"CONNECTION PIN" = "BAĞLANTI PİNİ";
 "CONTACTS WEBSITE OR YOUTUBE IN THE BACKGROUND FOR RICH PREVIEWS." = "ZENGİN ÖNİZLEMELER İÇİN WEB SİTESİNDEN VEYA YOUTUBE'DAN BİLGİ ALIR.";
 "CONTINUE" = "DEVAM ET";
 "CONTINUE TO NEVRA" = "NEVRA’YA DEVAM ET";
@@ -433,12 +438,14 @@
 "CONVERT, FINE-TUNE, AND SEND THEM ON THEIR WAY." = "DÖNÜŞTÜR, İNCE AYAR YAP VE PAYLAŞ.";
 "CONVERT, OPTIMIZE, AND ORGANIZE FILES WITH INSTANT SPEED." = "DOSYALARINIZI ANINDA DÖNÜŞTÜRÜN, OPTİMİZE EDİN VE ORGANİZE EDİN.";
 "CONVERT, OPTIMIZE, AND ORGANIZE FILES WITH INSTANT SPEED.\nALL PROCESSING STAYS 100% PRIVATE AND OFFLINE." = "DOSYALARINIZI ANINDA DÖNÜŞTÜRÜN, OPTİMİZE EDİN VE ORGANİZE EDİN.\nTÜM İŞLEMLER %100 YEREL VE GİZLİ KALIR.";
+"COPIED" = "KOPYALANDI";
 "COPIED LINK" = "KOPYALANAN BAĞLANTI";
 "COPY" = "KOPYALA";
 "COPY A FILE, SOME TEXT, AN IMAGE OR A PUBLIC MEDIA LINK FIRST." = "ÖNCE BİR DOSYA, METİN, GÖRSEL VEYA HERKESE AÇIK BİR MEDYA BAĞLANTISI KOPYALA.";
 "COPY A LINK → ⌃⇧D, OR DRAG IT WITH ⌘." = "BAĞLANTIYI KOPYALA → ⌃⇧D VEYA ⌘ İLE SÜRÜKLE.";
 "COPY A LINK, THEN CHOOSE DOWNLOAD LINK FROM THE NEVRA MENU." = "BİR BAĞLANTI KOPYALA, SONRA NEVRA MENÜSÜNDEN BAĞLANTIDAN İNDİR'İ SEÇ.";
 "COPY A PUBLIC MEDIA LINK FIRST." = "ÖNCE HERKESE AÇIK BİR MEDYA BAĞLANTISI KOPYALA.";
+"COPY ADDRESS" = "ADRESİ KOPYALA";
 "COPY PATH" = "YOLU KOPYALA";
 "CORNER RADIUS" = "KÖŞE YUVARLAKLIĞI";
 "CORNERS" = "KÖŞELER";
@@ -626,8 +633,10 @@
 "Convert, fine-tune, and send them on their way." = "Dönüştür, ince ayar yap ve paylaş.";
 "Convert, optimize, and organize files with instant speed." = "Dosyalarınızı anında dönüştürün, optimize edin ve organize edin.";
 "Convert, optimize, and organize files with instant speed.\nAll processing stays 100% private and offline." = "Dosyalarınızı anında dönüştürün, optimize edin ve organize edin.\nTüm işlemler %100 yerel ve gizli kalır.";
+"Copied" = "Kopyalandı";
 "Copied link" = "Kopyalanan bağlantı";
 "Copy" = "Kopyala";
+"Copy Address" = "Adresi Kopyala";
 "Copy Path" = "Yolu Kopyala";
 "Copy a file, some text, an image or a public media link first." = "Önce bir dosya, metin, görsel veya herkese açık bir medya bağlantısı kopyala.";
 "Copy a link → ⌃⇧D, or drag it with ⌘." = "Bağlantıyı kopyala → ⌃⇧D veya ⌘ ile sürükle.";
@@ -681,6 +690,7 @@
 "DEVICES" = "AYGITLAR";
 "DISCONNECT & FORGET TOKEN" = "BAĞLANTIYI KES VE TOKENI SİL";
 "DISMISS" = "KAPAT";
+"DISPLAY" = "EKRAN";
 "DOCUMENT XML IS TOO LARGE." = "BELGE XML'İ ÇOK BÜYÜK.";
 "DOCUMENTS" = "BELGELER";
 "DONE" = "BİTTİ";
@@ -757,6 +767,7 @@
 "Devices" = "Aygıtlar";
 "Disconnect & Forget Token" = "Bağlantıyı Kes ve Tokenı Sil";
 "Dismiss" = "Kapat";
+"Display" = "Ekran";
 "Document XML is too large." = "Belge XML'i çok büyük.";
 "Documents" = "Belgeler";
 "Done" = "Bitti";
@@ -1223,6 +1234,7 @@
 "LIST" = "LİSTE";
 "LITTLE TWEAKS.\nBIG DIFFERENCE." = "KÜÇÜK DOKUNUŞLAR.\nBÜYÜK FARKLAR.";
 "LITTLE TWEAKS. A WHOLE NEW LOOK." = "KÜÇÜK DOKUNUŞLAR. YEPYENİ BİR GÖRÜNÜM.";
+"LIVE ON WI-FI" = "Wİ-Fİ ÜZERİNDE CANLI";
 "LOCAL BY DESIGN" = "VERİLERİN CİHAZINDA KALIR";
 "LOCK KEYBOARD" = "KLAVYEYİ KİLİTLE";
 "LOCK OR UNLOCK THE KEYBOARD ANYTIME WITH ⌃⇧K, OR CLICK UNLOCK KEYBOARD ON SCREEN WHILE CLEANING." = "İSTEDİĞİNİZ ZAMAN ⌃⇧K İLE KLAVYEYİ KİLİTLEYİN; TEMİZLERKEN EKRANDAKİ KLAVYE KİLİDİNİ AÇ DÜĞMESİNE TIKLAYARAK AÇIN.";
@@ -1256,6 +1268,7 @@
 "List" = "Liste";
 "Little tweaks.\nBig difference." = "Küçük dokunuşlar.\nBüyük farklar.";
 "Little tweaks. A whole new look." = "Küçük dokunuşlar. Yepyeni bir görünüm.";
+"Live on Wi-Fi" = "Wi-Fi Üzerinde Canlı";
 "Local by design" = "Verilerin cihazında kalır";
 "Local by design · MIT source\nVersion %@" = "Verilerin cihazında kalır · MIT lisanslı kaynak kodu\nSürüm %@";
 "Local by design · MIT source\nVersion %lld" = "Verilerin cihazında kalır · MIT lisanslı kaynak kodu\nSürüm %lld";
@@ -1266,6 +1279,7 @@
 "MACOS REDUCE MOTION IS ON. NEVRA KEEPS MOTION OFF." = "MACOS HAREKETİ AZALT AÇIK. NEVRA ANİMASYONLARI KAPALI TUTAR.";
 "MADE FOR YOUR MAC" = "MAC'İN İÇİN TASARLANDI";
 "MAGNIFIER" = "BÜYÜTEÇ";
+"MAIN DISPLAY" = "ANA EKRAN";
 "MAKE ALL PAGES THE SAME WIDTH" = "TÜM SAYFALARI AYNI GENİŞLİKTE YAP";
 "MAKE EPUB" = "EPUB OLUŞTUR";
 "MAKE IT YOURS" = "SANA GÖRE";
@@ -1291,6 +1305,8 @@
 "METADATA TOOLS CHECKSUM MISMATCH." = "META VERİ ARAÇLARININ SAĞLAMA TOPLAMI EŞLEŞMİYOR.";
 "METADATA · NEVRA" = "META VERİLER · NEVRA";
 "MIDDLE THIRD" = "ORTA ÜÇTE BİR";
+"MIRROR SCREEN TO TV" = "EKRANI TV'YE YANSIT";
+"MIRROR SCREEN TO TV…" = "EKRANI TV'YE YANSIT…";
 "MONO" = "MONO";
 "MONOSPACED" = "EŞ ARALIKLI";
 "MOVE" = "TAŞI";
@@ -1306,6 +1322,7 @@
 "MUTE VIDEO · NEVRA" = "VİDEOYU SESSİZE AL · NEVRA";
 "Made for your Mac" = "Mac'in için tasarlandı";
 "Magnifier" = "Büyüteç";
+"Main Display" = "Ana Ekran";
 "Make EPUB" = "EPUB Oluştur";
 "Make all pages the same width" = "Tüm sayfaları aynı genişlikte yap";
 "Make it yours" = "Sana göre";
@@ -1332,6 +1349,9 @@
 "Metadata tools checksum mismatch." = "Meta veri araçlarının sağlama toplamı eşleşmiyor.";
 "Metadata · Nevra" = "Meta Veriler · Nevra";
 "Middle third" = "Orta üçte bir";
+"Mirror Screen to TV" = "Ekranı TV'ye Yansıt";
+"Mirror Screen to TV…" = "Ekranı TV'ye Yansıt…";
+"Mirror screen to TV" = "Ekranı TV'ye yansıt";
 "Mono" = "Mono";
 "Monospaced" = "Eş aralıklı";
 "Move" = "Taşı";
@@ -1347,6 +1367,7 @@
 "Mute" = "Sessize al";
 "Mute Video" = "Videoyu Sessize Al";
 "Mute Video · Nevra" = "Videoyu Sessize Al · Nevra";
+"NETWORK INTERFACE" = "AĞ ARAYÜZÜ";
 "NEVRA CHECKS ONCE AN HOUR WHILE IT’S RUNNING. YOU CHOOSE WHEN TO DOWNLOAD AND INSTALL." = "NEVRA ÇALIŞIRKEN SAATTE BİR DENETLER. İNDİRME VE KURULUM ZAMANINI SEN SEÇERSİN.";
 "NEVRA IS ALREADY RUNNING BUT IS STILL STARTING. OPEN IT FROM THE SYSTEM TRAY OR TRY AGAIN IN A MOMENT." = "NEVRA ZATEN ÇALIŞIYOR AMA HÂLÂ AÇILIYOR. SİSTEM TEPSİSİNDEN AÇ VEYA BİRAZDAN TEKRAR DENE.";
 "NEVRA IS STILL RUNNING." = "NEVRA HÂLÂ ÇALIŞIYOR.";
@@ -1355,6 +1376,7 @@
 "NEVRA UPDATE" = "NEVRA GÜNCELLEMESİ";
 "NEVRA UPDATE COULD NOT FINISH" = "NEVRA GÜNCELLEMESİ TAMAMLANAMADI";
 "NEVRA · FEATURES & SHORTCUTS" = "NEVRA · ÖZELLİKLER VE KISAYOLLAR";
+"NEW PIN" = "YENİ PIN";
 "NEXT" = "İLERİ";
 "NEXT FRAME" = "SONRAKİ KARE";
 "NEXT PAGE" = "SONRAKİ SAYFA";
@@ -1362,6 +1384,7 @@
 "NICE FILES.\nNO FUSS." = "HARİKA DOSYALAR.\nZAHMETSİZ.";
 "NICELY DONE." = "HAZIR, ELİNE SAĞLIK!";
 "NICELY DONE. 1 FILE IS READY." = "HAZIR! 1 DOSYAN HAZIR.";
+"NO ACTIVE WI-FI OR LOCAL NETWORK IP ADDRESS FOUND." = "ETKİN Wİ-Fİ VEYA YEREL AĞ IP ADRESİ BULUNAMADI.";
 "NO FOLDERS ALLOWED YET." = "HENÜZ İZİN VERİLEN KLASÖR YOK.";
 "NO KEY PRESSES BLOCKED YET" = "HENÜZ ENGELLENEN TUŞ YOK";
 "NO MATCHES. TRY A FILE NAME OR TOOL." = "EŞLEŞME BULUNAMADI. DOSYA ADI VEYA ARAÇ ADIYLA ARA.";
@@ -1385,6 +1408,7 @@
 "NOTHING HERE YET. PASTE SOMETHING OR MAKE YOUR FIRST FRESH COPY." = "BURADA HENÜZ BİR ŞEY YOK. BİR DOSYA YAPIŞTIR VEYA İLK KOPYANI OLUŞTUR.";
 "NUMBER" = "NUMARA";
 "NUMBER OF CLIPS" = "KLİP SAYISI";
+"Network Interface" = "Ağ Arayüzü";
 "Nevra Settings" = "Nevra Ayarları";
 "Nevra checks once an hour while it’s running. You choose when to download and install." = "Nevra çalışırken saatte bir denetler. İndirme ve kurulum zamanını sen seçersin.";
 "Nevra is already running but is still starting. Open it from the system tray or try again in a moment." = "Nevra zaten çalışıyor ama hâlâ açılıyor. Sistem tepsisinden aç veya birazdan tekrar dene.";
@@ -1393,6 +1417,7 @@
 "Nevra update" = "Nevra güncellemesi";
 "Nevra update could not finish" = "Nevra güncellemesi tamamlanamadı";
 "Nevra · Features & shortcuts" = "Nevra · Özellikler ve kısayollar";
+"New PIN" = "Yeni PIN";
 "Next" = "İleri";
 "Next frame" = "Sonraki kare";
 "Next page" = "Sonraki sayfa";
@@ -1404,6 +1429,7 @@
 "Nicely done. 1 file is ready." = "Hazır! 1 dosyan hazır.";
 "No QR codes found. Try a larger or sharper image." = "QR kodu bulunamadı. Daha büyük veya daha net bir görsel dene.";
 "No QR codes this time." = "QR kodu bulunamadı.";
+"No active Wi-Fi or local network IP address found." = "Etkin Wi-Fi veya yerel ağ IP adresi bulunamadı.";
 "No folders allowed yet." = "Henüz izin verilen klasör yok.";
 "No key presses blocked yet" = "Henüz engellenen tuş yok";
 "No matches. Try a file name or tool." = "Eşleşme bulunamadı. Dosya adı veya araç adıyla ara.";
@@ -1441,11 +1467,14 @@
 "ONE TOOL GROUP IS READY. DOWNLOAD THE REMAINING TOOLS TO FINISH SETUP." = "BİR ARAÇ GRUBU HAZIR. KURULUMU TAMAMLAMAK İÇİN KALAN ARAÇLARI İNDİR.";
 "OPACITY" = "OPAKLIK";
 "OPEN" = "AÇ";
+"OPEN ANY TV, TABLET, OR BOARD BROWSER ON THE SAME WI-FI." = "AYNI Wİ-Fİ AĞINDAKİ TV, TABLET VEYA TAHTA TARAYICISINDAN AÇIN.";
 "OPEN IN TERMINAL" = "TERMINAL'DE AÇ";
 "OPEN LINK" = "BAĞLANTIYI AÇ";
 "OPEN LOGIN ITEMS" = "GİRİŞ ÖĞELERİNİ AÇ";
 "OPEN NEVRA" = "NEVRA'YI AÇ";
 "OPEN PERMISSION SETTINGS…" = "İZİN AYARLARINI AÇ…";
+"OPEN SCREEN RECORDING SETTINGS" = "EKRAN KAYDI AYARLARINI AÇ";
+"OPEN THIS ADDRESS ON YOUR SMART TV, ANDROID TV, OR TABLET BROWSER, OR SCAN THE QR CODE." = "AKILLI TV, ANDROİD TV VEYA TABLET TARAYICISINDAN BU ADRESİ AÇIN YA DA KAREKODU OKUTUN.";
 "OPEN WHEEL" = "ÇARKI AÇ";
 "OPTIONAL. YOU CAN CHANGE THIS IN SETTINGS." = "İSTEĞE BAĞLI. AYARLARDAN DEĞİŞTİREBİLİRSİN.";
 "ORGANIZE PDF" = "PDF'Yİ DÜZENLE";
@@ -1485,9 +1514,12 @@
 "Open" = "Aç";
 "Open Login Items" = "Giriş Öğelerini Aç";
 "Open Nevra" = "Nevra'yı Aç";
+"Open Screen Recording Settings" = "Ekran Kaydı Ayarlarını Aç";
+"Open any TV, tablet, or board browser on the same Wi-Fi." = "Aynı Wi-Fi ağındaki TV, tablet veya tahta tarayıcısından açın.";
 "Open in Terminal" = "Terminal'de Aç";
 "Open link" = "Bağlantıyı aç";
 "Open permission settings…" = "İzin ayarlarını aç…";
+"Open this address on your Smart TV, Android TV, or tablet browser, or scan the QR code." = "Akıllı TV, Android TV veya tablet tarayıcısından bu adresi açın ya da karekodu okutun.";
 "Open wheel" = "Çarkı aç";
 "Optional. You can change this in Settings." = "İsteğe bağlı. Ayarlardan değiştirebilirsin.";
 "Organize PDF" = "PDF'yi Düzenle";
@@ -1555,6 +1587,7 @@
 "PREPARING PREVIEW…" = "ÖNİZLEME HAZIRLANIYOR…";
 "PREPARING PROCESSED PREVIEW…" = "İŞLENMİŞ ÖNİZLEME HAZIRLANIYOR…";
 "PREPARING…" = "HAZIRLANIYOR…";
+"PRESENTATION (SHARP)" = "SUNUM (NET · 1080P)";
 "PRESERVE METADATA" = "META VERİLERİ KORU";
 "PRESERVE ORIGINAL PAGES" = "ORİJİNAL SAYFALARI KORU";
 "PRESET" = "ÖN AYAR";
@@ -1616,6 +1649,7 @@
 "Preparing preview…" = "Önizleme hazırlanıyor…";
 "Preparing processed preview…" = "İşlenmiş önizleme hazırlanıyor…";
 "Preparing…" = "Hazırlanıyor…";
+"Presentation (Sharp)" = "Sunum (Net · 1080p)";
 "Preserve metadata" = "Meta verileri koru";
 "Preserve original pages" = "Orijinal sayfaları koru";
 "Preset" = "Ön ayar";
@@ -1674,6 +1708,7 @@
 "REDUCTION (%; 0 = AUTO)" = "KÜÇÜLTME (%; 0 = OTOMATİK)";
 "REFLOWABLE" = "ESNEK DÜZEN";
 "REFLOWABLE TEXT" = "ESNEK METİN DÜZENİ";
+"REFRESH DISPLAYS" = "EKRANLARI YENİLE";
 "RELEASE TO PLACE · ESC CANCELS" = "YERLEŞTİRMEK İÇİN BIRAK · ESC İPTAL EDER";
 "REMOVE" = "KALDIR";
 "REMOVE ALL" = "TÜMÜNÜ KALDIR";
@@ -1694,6 +1729,7 @@
 "REPLACE IMAGE…" = "GÖRSELİ DEĞİŞTİR…";
 "REPLACE SELECTED AUDIO WITH" = "SEÇİLİ SESİ ŞUNUNLA DEĞİŞTİR";
 "REPORT SAVED." = "RAPOR KAYDEDİLDİ.";
+"REQUIRE 4-DIGIT PIN" = "4 HANELİ PIN ZORUNLU";
 "RESET" = "SIFIRLA";
 "RESET PAGE" = "SAYFAYI SIFIRLA";
 "RESIZE" = "YENİDEN BOYUTLANDIR";
@@ -1741,6 +1777,7 @@
 "Reduction (%; 0 = auto)" = "Küçültme (%; 0 = otomatik)";
 "Reflowable" = "Esnek düzen";
 "Reflowable text" = "Esnek metin düzeni";
+"Refresh Displays" = "Ekranları Yenile";
 "Release to place · Esc cancels" = "Yerleştirmek için bırak · Esc iptal eder";
 "Remove" = "Kaldır";
 "Remove All" = "Tümünü Kaldır";
@@ -1763,6 +1800,7 @@
 "Replace Image…" = "Görseli Değiştir…";
 "Replace selected audio with" = "Seçili sesi şununla değiştir";
 "Report saved." = "Rapor kaydedildi.";
+"Require 4-digit PIN" = "4 haneli PIN zorunlu";
 "Reset" = "Sıfırla";
 "Reset Page" = "Sayfayı Sıfırla";
 "Resize" = "Yeniden Boyutlandır";
@@ -1787,6 +1825,7 @@
 "Rotation" = "Döndürme";
 "Rounded" = "Yuvarlak";
 "Row" = "Satır";
+"SAME WI-FI REQUIRED. AUDIO STAYS ON THIS MAC; BROWSERS SHOW YOUR SCREEN LIVE." = "AYNI Wİ-Fİ AĞI GEREKİR. SES BU MAC'TE KALIR; TARAYICI EKRANI CANLI GÖSTERİR.";
 "SAMPLE DEPTH" = "ÖRNEK DERİNLİĞİ";
 "SAMPLE PAGE COLOR" = "SAYFA RENGİNİ ÖRNEKLE";
 "SATURATION" = "DOYGUNLUK";
@@ -1829,7 +1868,9 @@
 "SAVING DOCUMENT…" = "BELGE KAYDEDİLİYOR…";
 "SAVING IMAGES…" = "GÖRSELLER KAYDEDİLİYOR…";
 "SCAN AGAIN" = "YENİDEN TARA";
+"SCAN QR TO CONNECT" = "BAĞLANMAK İÇİN QR OKUT";
 "SCANNING TEXT…" = "METİN TARANIYOR…";
+"SCREEN RECORDING PERMISSION IS NEEDED TO SHARE YOUR DISPLAY." = "EKRANINIZI PAYLAŞABİLMEK İÇİN EKRAN KAYDI İZNİ GEREKİYOR.";
 "SEARCH FORMATS" = "BİÇİMLERDE ARA";
 "SEARCH METADATA" = "META VERİLERDE ARA";
 "SECONDS" = "SANİYE";
@@ -1890,6 +1931,7 @@
 "SMALLEST" = "EN KÜÇÜK";
 "SMART SHELVES & HISTORY" = "AKILLI RAFLAR VE GEÇMİŞ";
 "SMART, LOCAL FILE WORKFLOWS FOR MAC." = "MAC İÇİN AKILLI VE YEREL DOSYA İŞ AKIŞLARI.";
+"SMOOTH (VIDEO)" = "AKICI (VİDEO · 24 FPS)";
 "SOLID" = "DÜZ";
 "SOUND AND HAPTIC FEEDBACK" = "SES VE DOKUNSAL GERİ BİLDİRİM";
 "SOUND EFFECTS" = "SES EFEKTLERİ";
@@ -1913,10 +1955,13 @@
 "STAGING CANNOT BE A SYMBOLIC LINK." = "GEÇİCİ KLASÖR SEMBOLİK BAĞLANTI OLAMAZ.";
 "START" = "BAŞLANGIÇ";
 "START HERE" = "BURADAN BAŞLA";
+"START MIRRORING" = "YANSITMAYI BAŞLAT";
 "START MUST BE BEFORE END, WITHIN THE MEDIA DURATION." = "BAŞLANGIÇ, BİTİŞ'TEN ÖNCE VE MEDYA SÜRESİ İÇİNDE OLMALI.";
 "STARTING DOWNLOAD…" = "İNDİRME BAŞLIYOR…";
+"STARTING…" = "BAŞLATILIYOR…";
 "STEREO" = "STEREO";
 "STILL IMAGE" = "SABİT GÖRSEL";
+"STOP MIRRORING" = "YANSITMAYI DURDUR";
 "STRAIGHT TO THE GOOD STUFF." = "DOĞRUDAN İSTEDİĞİN BÖLÜME.";
 "STROKE WIDTH" = "ÇİZGİ KALINLIĞI";
 "STRONG" = "GÜÇLÜ";
@@ -1928,6 +1973,7 @@
 "SVG external resources are not loaded. Embed the raster image first." = "SVG dış kaynakları yüklenmez. Önce görseli SVG dosyasına göm.";
 "SVG external styles are not loaded." = "SVG dış stilleri yüklenmez.";
 "SYSTEM" = "SİSTEM";
+"Same Wi-Fi required. Audio stays on this Mac; browsers show your screen live." = "Aynı Wi-Fi ağı gerekir. Ses bu Mac'te kalır; tarayıcı ekranı canlı gösterir.";
 "Sample Page Color" = "Sayfa Rengini Örnekle";
 "Sample depth" = "Örnek derinliği";
 "Saturation" = "Doygunluk";
@@ -1973,8 +2019,10 @@
 "Saving collage…" = "Kolaj kaydediliyor…";
 "Saving document…" = "Belge kaydediliyor…";
 "Saving images…" = "Görseller kaydediliyor…";
+"Scan QR to connect" = "Bağlanmak için QR okut";
 "Scan again" = "Yeniden tara";
 "Scanning text…" = "Metin taranıyor…";
+"Screen Recording permission is needed to share your display." = "Ekranınızı paylaşabilmek için Ekran Kaydı izni gerekiyor.";
 "Search formats" = "Biçimlerde ara";
 "Search metadata" = "Meta verilerde ara";
 "Seconds" = "Saniye";
@@ -2038,6 +2086,7 @@
 "Smallest" = "En küçük";
 "Smart Shelves & History" = "Akıllı Raflar ve Geçmiş";
 "Smart, local file workflows for Mac." = "Mac için akıllı ve yerel dosya iş akışları.";
+"Smooth (Video)" = "Akıcı (Video · 24 FPS)";
 "Solid" = "Düz";
 "Sound and haptic feedback" = "Ses ve dokunsal geri bildirim";
 "Sound effects" = "Ses efektleri";
@@ -2060,10 +2109,13 @@
 "Square · 1:1" = "Kare · 1:1";
 "Staging cannot be a symbolic link." = "Geçici klasör sembolik bağlantı olamaz.";
 "Start" = "Başlangıç";
+"Start Mirroring" = "Yansıtmayı Başlat";
 "Start must be before End, within the media duration." = "Başlangıç, Bitiş'ten önce ve medya süresi içinde olmalı.";
 "Starting download…" = "İndirme başlıyor…";
+"Starting…" = "Başlatılıyor…";
 "Stereo" = "Stereo";
 "Still image" = "Sabit görsel";
+"Stop Mirroring" = "Yansıtmayı Durdur";
 "Straight to the good stuff." = "Doğrudan istediğin bölüme.";
 "Stroke width" = "Çizgi kalınlığı";
 "Strong" = "Güçlü";
@@ -2163,6 +2215,8 @@
 "TRY A CLEARER IMAGE OR ANOTHER PDF." = "DAHA NET BİR GÖRSEL VEYA BAŞKA BİR PDF DENE.";
 "TRY FEEDBACK" = "GERİ BİLDİRİMİ DENE";
 "TURN OFF UNIFORM WIDTH TO PRESERVE THIS PDF’S FORM FIELDS, ATTACHMENTS, LINKS OR NAVIGATION." = "BU PDF'NİN FORM ALANLARINI, EKLERİNİ, BAĞLANTILARINI VEYA GEZİNMESİNİ KORUMAK İÇİN EŞİT GENİŞLİĞİ KAPAT.";
+"TV BROWSER ADDRESS" = "TV TARAYICI ADRESİ";
+"TV Browser Address" = "TV Tarayıcı Adresi";
 "Tap Command while dragging to crop, compress, annotate, and give your file a little love." = "Kırpmak, sıkıştırmak ve düzenlemek için sürüklerken Command tuşuna bas.";
 "Tap Control while dragging to copy, move, share, or carry files in a floating shelf." = "Kopyalamak, taşımak veya yüzen rafa almak için sürüklerken Control tuşuna bas.";
 "Tap the chosen modifier combination while dragging files." = "Dosyaları sürüklerken seçtiğin tuş birleşimine bas.";
@@ -2360,6 +2414,7 @@
 "Vignette" = "Vinyet";
 "Visualization" = "Görselleştirme";
 "WAIT FOR THE PROCESSED PREVIEW TO FINISH BEFORE RESETTING." = "SIFIRLAMADAN ÖNCE İŞLENMİŞ ÖNİZLEMENİN BİTMESİNİ BEKLE.";
+"WAITING FOR TV OR BROWSER…" = "TV VEYA TARAYICI BEKLENİYOR…";
 "WAVEFORM" = "DALGA BİÇİMİ";
 "WELCOME TO NEVRA" = "NEVRA'YA HOŞ GELDİN";
 "WELCOME…" = "HOŞ GELDİNİZ…";
@@ -2374,8 +2429,10 @@
 "WINDOW MANAGEMENT · DRAG A TITLE BAR, THEN SHIFT OR ALT" = "PENCERE DÜZENİ · BAŞLIK ÇUBUĞUNU SÜRÜKLERKEN SHIFT VEYA ALT'A BAS";
 "WINDOWS COULD NOT ADD NEVRA TO THE SYSTEM TRAY." = "WINDOWS, NEVRA'YI SİSTEM TEPSİSİNE EKLEYEMEDİ.";
 "WINDOWS COULD NOT CREATE A TRAY ICON." = "WINDOWS TEPSİ SİMGESİNİ OLUŞTURAMADI.";
+"WIRELESS DISPLAY VIA BROWSER OR QR CODE." = "TARAYICI VEYA KAREKOD İLE KABLOSUZ YANSIT.";
 "WORKING…" = "İŞLENİYOR…";
 "Wait for the processed preview to finish before resetting." = "Sıfırlamadan önce işlenmiş önizlemenin bitmesini bekle.";
+"Waiting for TV or browser…" = "TV veya tarayıcı bekleniyor…";
 "Waveform" = "Dalga biçimi";
 "Welcome to Nevra" = "Nevra'ya Hoş Geldin";
 "Welcome…" = "Hoş Geldiniz…";
@@ -2390,6 +2447,7 @@
 "Window management · drag a title bar, then Shift or Alt" = "Pencere düzeni · başlık çubuğunu sürüklerken Shift veya Alt'a bas";
 "Windows could not add Nevra to the system tray." = "Windows, Nevra'yı sistem tepsisine ekleyemedi.";
 "Windows could not create a tray icon." = "Windows tepsi simgesini oluşturamadı.";
+"Wireless display via browser or QR code." = "Tarayıcı veya karekod ile kablosuz yansıt.";
 "Working…" = "İşleniyor…";
 "YOU CAN ALSO CHOOSE FILES FROM THE MAIN WINDOW." = "ANA PENCEREDEN DE DOSYA SEÇEBİLİRSİN.";
 "YOU CHOOSE WHEN TO DOWNLOAD AND INSTALL." = "NE ZAMAN İNDİRİP KURACAĞINA SEN KARAR VER.";

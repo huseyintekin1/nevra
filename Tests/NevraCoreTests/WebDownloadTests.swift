@@ -10,9 +10,12 @@ final class WebDownloadTests:XCTestCase {
         XCTAssertNil(WebDownloadEngine.directKind(mime:"application/vnd.apple.mpegurl",extension:"m3u8"))
         XCTAssertNil(WebDownloadEngine.directKind(mime:"text/html",extension:"mp4"))
         XCTAssertEqual(WebDownloadEngine.directKind(mime:"application/octet-stream",extension:"PNG"),.image)
+        XCTAssertEqual(WebDownloadEngine.directKind(mime:"application/octet-stream",extension:"mpeg"),.video)
+        XCTAssertEqual(WebDownloadEngine.directKind(mime:"video/mpeg",extension:"mpg"),.video)
     }
     func testNamesCannotEscapeDestinationOrMasqueradeAsApplications() {
         XCTAssertEqual(WebDownloadEngine.cleanFilename("../../escape.app",mime:"video/mp4"),"escape.mp4")
+        XCTAssertEqual(WebDownloadEngine.cleanFilename("clip.mpeg",mime:"video/mpeg"),"clip.mpeg")
         XCTAssertEqual(WebDownloadEngine.cleanFilename(".hidden.jpg",mime:"image/jpeg"),"hidden.jpg")
         XCTAssertFalse(WebDownloadEngine.cleanFilename("a\\b:c\n.jpg",mime:"image/jpeg").contains(":"))
         XCTAssertEqual(WebDownloadEngine.cleanFilename("Türkçe 🥭.png",mime:"image/png"),"Türkçe 🥭.png")

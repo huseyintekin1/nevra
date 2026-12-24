@@ -209,7 +209,7 @@ public enum WebDownloadEngine {
         if mime.hasPrefix("audio/") { return .audio }
         guard mime.isEmpty || mime=="application/octet-stream" else { return nil }
         if ["png","jpg","jpeg","webp","heic","heif","avif","bmp","tif","tiff"].contains(ext) { return .image }
-        if ["mp4","mov","webm","mkv","m4v","gif"].contains(ext) { return .video }
+        if ["mp4","mov","webm","mkv","m4v","mpeg","mpg","gif"].contains(ext) { return .video }
         if ["mp3","m4a","wav","flac","ogg","opus","aac","aiff"].contains(ext) { return .audio }
         return nil
     }
@@ -220,7 +220,7 @@ public enum WebDownloadEngine {
         if name.isEmpty { name="Downloaded media" }
         let ext=(name as NSString).pathExtension.lowercased()
         let preferred=mime.flatMap{UTType(mimeType:$0)?.preferredFilenameExtension}
-        let allowed=["jpg","jpeg","png","webp","heic","heif","avif","bmp","tif","tiff","svg","gif","mp4","mov","webm","mkv","m4v","mp3","m4a","wav","flac","ogg","opus","aac","aiff"]
+        let allowed=["jpg","jpeg","png","webp","heic","heif","avif","bmp","tif","tiff","svg","gif","mp4","mov","webm","mkv","m4v","mpeg","mpg","mp3","m4a","wav","flac","ogg","opus","aac","aiff"]
         if !allowed.contains(ext),let preferred,allowed.contains(preferred) { name=(name as NSString).deletingPathExtension+"."+preferred }
         return name
     }
